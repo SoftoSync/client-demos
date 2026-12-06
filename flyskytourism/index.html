@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<script>document.documentElement.classList.add("loading");setTimeout(function(){document.documentElement.classList.remove("loading")},6500)</script>
 <title>Fly Sky Tourism | Redesign demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -325,9 +324,48 @@ header.hide{transform:translateY(-130%)}
 .search{margin-top:-3.2rem}
 @media(max-width:900px){.hero .wrap.hgrid{grid-template-columns:1fr;padding:7.5rem 0 5.5rem;gap:2.6rem}.tri{justify-self:center;width:min(100%,440px)}.seal{left:-.4rem;width:92px;bottom:1.2rem}.seal b{font-size:1.5rem}.hero .pass div{padding-right:1rem;margin-right:1rem}}
 @media(max-width:560px){.hero .pass{display:grid;grid-template-columns:1fr 1fr;gap:.2rem 1rem}.hero .pass div{border:0;margin:0;padding:.7rem 0 0}.seal{display:none}}
+
+/* ===== v5: hero rebuild + reliability ===== */
+.hero2{position:relative;min-height:max(100svh,760px);color:#fff;overflow:hidden;padding:0!important;display:flex;align-items:center;
+background:radial-gradient(1px 1px at 8% 14%,#fff,transparent),radial-gradient(1.6px 1.6px at 22% 9%,#ffe9c8,transparent),radial-gradient(1px 1px at 38% 20%,#fff,transparent),radial-gradient(1px 1px at 55% 8%,#fff,transparent),radial-gradient(1.6px 1.6px at 71% 15%,#ffe9c8,transparent),radial-gradient(1px 1px at 88% 10%,#fff,transparent),linear-gradient(180deg,#14101a 0%,#2c1424 34%,#6e2237 62%,#c0653f 88%,#e59a55 100%)}
+.hero2::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,16,26,.8) 0%,rgba(20,16,26,.5) 36%,rgba(20,16,26,0) 62%)}
+.pano{position:absolute;left:0;bottom:0;width:100%;height:auto;aspect-ratio:16/9;display:block}
+.hero2 .wrap{position:relative;z-index:2;width:min(1200px,92%)}
+.h2in{max-width:700px;padding:9rem 0 10rem}
+.eyebrow{display:flex;align-items:center;gap:.7rem;font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--saffron);margin-bottom:1.2rem;animation:up2 .9s var(--ease) both}
+.eyebrow i{width:34px;height:2px;background:var(--saffron)}
+.hero2 h1{font-size:clamp(2.9rem,6.4vw,5.9rem);line-height:.98;animation:up2 1s .1s var(--ease) both;text-shadow:0 6px 40px rgba(0,0,0,.35)}
+.hero2 h1 em{font-style:normal;color:var(--saffron)}
+.hero2 .lede{max-width:46ch;font-size:clamp(1rem,1.25vw,1.15rem);margin:1.5rem 0 1.9rem;color:#f1e6ea;animation:up2 1s .25s var(--ease) both}
+.hero2 .cta{display:flex;flex-wrap:wrap;gap:.8rem;animation:up2 1s .4s var(--ease) both}
+.btn-gold{background:var(--saffron);color:#2a1230}.btn-gold:hover{background:#f0b862}
+.ticket{display:grid;grid-template-columns:1.7fr 1.25fr 1.15fr .85fr;margin-top:2.4rem;border:1px solid rgba(255,255,255,.28);border-radius:18px;background:rgba(20,16,26,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:up2 1s .55s var(--ease) both;position:relative}
+.tk{padding:.9rem 1.2rem;border-left:1.5px dashed rgba(255,255,255,.3)}.tk:first-child{border-left:0}
+.tk small{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--saffron);margin-bottom:.15rem}
+.tk b{font-family:var(--serif);font-weight:400;font-size:1.12rem;line-height:1.2}.tk b{white-space:nowrap}.tk b i{font-style:normal;color:var(--saffron)}
+.tk span{display:block;font-size:.72rem;opacity:.75}
+@keyframes up2{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.hero2::before{background:linear-gradient(180deg,rgba(20,16,26,.6),rgba(20,16,26,.15) 70%)}.h2in{padding:7.5rem 0 calc(86vw + 2.5rem)}.pano{width:200%;max-width:none;left:-78%}.ticket{grid-template-columns:1fr 1fr}.tk:nth-child(odd){border-left:0}.tk.r{grid-column:1/-1;border-bottom:1.5px dashed rgba(255,255,255,.3)}.tk:nth-child(n+3){border-top:0}}
+@media(max-width:900px){.tk:last-child{grid-column:1/-1;border-left:0;border-top:1.5px dashed rgba(255,255,255,.3)}}
+@media(max-width:560px){.eyebrow{letter-spacing:.08em;font-size:.72rem}.hero2 h1{font-size:clamp(2.6rem,13vw,3.4rem)}.tk{padding:.7rem .9rem}.tk b{font-size:1rem}}
+/* scenes: never blank */
+.sc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.card .sc{z-index:-3}.tour .im,.feature-img,.founder .ph{position:relative}
+.tour img,.feature-img img,.founder .ph img{position:absolute;inset:0}
+img[data-srcs]{opacity:0;transition:opacity .9s}img[data-srcs].ld{opacity:1}
+.mono{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:clamp(5rem,12vw,9rem);color:rgba(216,162,74,.45)}
+/* content is always visible, no scroll-gated reveals */
+.rv,.tour.rv,.why-grid div.rv{opacity:1!important;transform:none!important}
+.sp .w>span{transform:none!important}.unveil img{transform:none}
+.pre,.prog{display:none!important}html.loading body{overflow:auto}
+/* packages grid: no orphan card */
+.dest .card:nth-child(n+5):nth-child(-n+7){grid-column:span 4}.dest .card:nth-child(n+8){grid-column:span 6}
+@media(max-width:980px){.dest .card:nth-child(n){grid-column:span 6}.dest .card.big{grid-column:span 12}.dest .card:nth-child(9){grid-column:span 12}}
+@media(max-width:560px){.dest .card:nth-child(n),.dest .card.big{grid-column:span 12}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><path id="fl" d="M-16 0C-18-50-8-90 4-125 18-90 20-40 16 0Z"/></defs><symbol id="sc-baku" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-baku" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1740"/><stop offset="1" stop-color="#d0603f"/></linearGradient></defs><rect width="400" height="300" fill="url(#g-baku)"/><circle cx="290" cy="150" r="46" fill="#ffd9a0" opacity=".9"/><g fill="#2a1230"><use href="#fl" transform="translate(150 215) scale(.9)"/><use href="#fl" transform="translate(190 215) scale(1.1)"/><use href="#fl" transform="translate(228 215) scale(.8)"/></g><path d="M0 215h400v85H0z" fill="#3a1630"/><path d="M120 228h90M150 240h60M230 232h70M250 246h40" stroke="#f0b25c" stroke-width="3" opacity=".4"/><path d="M0 200h60v15H0zM330 195h70v20h-70z" fill="#2a1230"/></symbol><symbol id="sc-gergeti" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-gergeti" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a4a"/><stop offset="1" stop-color="#e0955a"/></linearGradient></defs><rect width="400" height="300" fill="url(#g-gergeti)"/><path d="M-20 210 120 95l50 35 60-90 100 130 90-30v60H-20z" fill="#4a2a55"/><path d="m230 40-25 38 17-6 14 20 16-22 20 14z" fill="#fff" opacity=".9"/><path d="M-20 245Q100 200 200 232T420 218v82H-20z" fill="#241326"/><g fill="#f3e3cf"><rect x="142" y="212" width="20" height="12"/><path d="m144 212 8-14 8 14z" fill="#d8a24a"/><rect x="151" y="190" width="2" height="9"/></g></symbol><symbol id="sc-tbilisi" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-tbilisi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33183a"/><stop offset="1" stop-color="#d8794a"/></linearGradient></defs><rect width="400" height="300" fill="url(#g-tbilisi)"/><path d="M190 300V150Q270 115 400 140v160z" fill="#3a1a30"/><g fill="#c98b57"><rect x="300" y="128" width="40" height="14"/><rect x="310" y="116" width="8" height="12"/><rect x="326" y="118" width="8" height="10"/></g><g><rect x="20" y="195" width="46" height="62" fill="#d8a24a"/><rect x="70" y="180" width="40" height="77" fill="#b5603a"/><rect x="114" y="200" width="48" height="57" fill="#7b1425"/><rect x="166" y="188" width="44" height="69" fill="#e9c08a"/><rect x="214" y="205" width="42" height="52" fill="#a8483d"/></g><g stroke="#2a1230" stroke-width="3"><path d="M20 222h46M70 215h40M114 228h48M166 218h44M214 228h42"/></g><path d="M0 257Q100 247 200 260T400 252v48H0z" fill="#2b1f2d"/></symbol><symbol id="sc-ararat" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-ararat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a55"/><stop offset="1" stop-color="#f0a367"/></linearGradient></defs><rect width="400" height="300" fill="url(#g-ararat)"/><path d="M40 235 170 70l130 165z" fill="#6b4a6a"/><path d="m170 70-30 48 20-8 12 16 14-18 18 10z" fill="#fff"/><path d="M250 235 305 140l75 95z" fill="#7a557a"/><path d="m305 140-14 22 10-4 6 8 8-9 8 5z" fill="#fff" opacity=".9"/><g fill="#c98b57"><rect x="88" y="214" width="42" height="14"/><rect x="101" y="200" width="14" height="14"/></g><path d="m100 200 8-14 8 14z" fill="#a8683d"/><path d="M0 250Q200 235 400 252v48H0z" fill="#2a1a2a"/></symbol><symbol id="sc-dubai" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-dubai" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a52"/><stop offset="1" stop-color="#e98a5b"/></linearGradient></defs><rect width="400" height="300" fill="url(#g-dubai)"/><circle cx="260" cy="170" r="50" fill="#ffd9a0" opacity=".55"/><g fill="#1d1620"><path d="M200 28l3 80 11 122h-28l11-122z"/><rect x="90" y="150" width="26" height="80"/><rect x="122" y="130" width="22" height="100"/><rect x="236" y="140" width="26" height="90"/><rect x="268" y="165" width="30" height="65"/><rect x="305" y="150" width="22" height="80"/></g><path d="M0 230h400v70H0z" fill="#2b1f2d"/></symbol><symbol id="sc-singapore" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-singapore" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#143a5a"/><stop offset="1" stop-color="#c0506a"/></linearGradient></defs><rect width="400" height="300" fill="url(#g-singapore)"/><g fill="#1d1620"><path d="M132 90h28l-5 130h-20zM186 90h28l-3 130h-22zM240 90h28l-3 130h-22z"/><path d="M108 82Q230 58 310 92l-8 8Q230 76 114 90z"/></g><path d="M0 220h400v80H0z" fill="#241326"/><path d="M110 236h180M140 250h120" stroke="#f0b25c" stroke-width="3" opacity=".4"/></symbol><symbol id="sc-petronas" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-petronas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2350"/><stop offset="1" stop-color="#d86a5a"/></linearGradient></defs><rect width="400" height="300" fill="url(#g-petronas)"/><g fill="#e8d8d0"><path d="M135 235V120l8-16 8-34 8 34 8 16v115z"/><path d="M215 235V120l8-16 8-34 8 34 8 16v115z"/><rect x="167" y="150" width="48" height="8"/></g><g fill="#1d1620"><rect x="60" y="180" width="26" height="55"/><rect x="92" y="165" width="26" height="70"/><rect x="290" y="170" width="28" height="65"/><rect x="324" y="190" width="30" height="45"/></g><path d="M0 235h400v65H0z" fill="#241326"/></symbol><symbol id="sc-bali" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-bali" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2a52"/><stop offset="1" stop-color="#f0a367"/></linearGradient></defs><rect width="400" height="300" fill="url(#g-bali)"/><path d="M0 175 90 110l70 50 80-70 160 90v60H0z" fill="#4a3a66"/><g fill="#1d1620"><rect x="170" y="190" width="60" height="26"/><path d="M164 190h72l-10-14h-52zM178 176h44l-8-12h-28zM188 164h24l-5-12h-14z"/></g><path d="M0 216h400v84H0z" fill="#3a2a44"/><path d="M120 232h160M150 246h100" stroke="#f0b25c" stroke-width="3" opacity=".35"/></symbol><symbol id="sc-thai" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-thai" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f5a"/><stop offset="1" stop-color="#f0a56a"/></linearGradient></defs><rect width="400" height="300" fill="url(#g-thai)"/><g fill="#2a1a3a"><path d="M30 235 50 120q20-24 40 10l15 105z"/><path d="M290 235l22-90q20-22 40 6l20 84z"/><path d="M120 235l16-60q14-14 28 6l14 54z"/></g><path d="M0 235h400v65H0z" fill="#3a2440"/><path d="M215 240q40 10 90-12l-8 14q-40 14-82 4z" fill="#7b1425"/><path d="M305 228l30-12" stroke="#1d1620" stroke-width="3"/></symbol></svg>
 <div class="demo-bar">Demo project prepared by <b>Softosync</b> for Fly Sky Tourism</div>
 
 <header id="top">
@@ -345,39 +383,36 @@ header.hide{transform:translateY(-130%)}
 </header>
 
 <main id="home">
-<section class="hero" style="padding:0">
- <div class="sky" aria-hidden="true">
-  <div class="sun"></div>
-  <svg class="ridges" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
-   <path fill="#7b1c34" opacity=".6" d="M0 600 L120 520 L220 570 L360 470 L480 540 L620 430 L760 520 L900 450 L1040 540 L1180 440 L1320 520 L1460 460 L1600 540 V900 H0Z"/>
-   <path fill="#521629" d="M0 680 L140 600 L260 650 L420 560 L560 640 L700 580 L860 660 L1000 590 L1150 670 L1300 600 L1450 660 L1600 610 V900 H0Z"/>
-   <path fill="#331426" d="M0 760 L180 690 L320 740 L500 670 L640 750 L820 700 L980 760 L1140 700 L1320 760 L1480 710 L1600 750 V900 H0Z"/>
-   <path fill="#1d1620" d="M0 830 L200 790 L380 830 L560 800 L760 840 L960 800 L1180 845 L1400 805 L1600 835 V900 H0Z"/>
-  </svg>
-  <i class="mist m1"></i><i class="mist m2"></i>
- </div>
- <div class="wrap hgrid">
-  <div class="htxt">
-   <h1><span class="ln"><span>Grand</span></span><span class="ln"><span>Caucasus Tour</span></span></h1>
-   <p class="lede">Azerbaijan, Georgia and Armenia in one premium 10 Days / 9 Nights group tour with 4 star hotels, AC transport, professional guides, included dinners and simplified travel for UAE residents.</p>
-   <div class="cta">
-    <a class="btn btn-light" href="#route">View full itinerary</a>
-    <a class="btn btn-ghost" href="https://wa.me/971505596425?text=Hello%20Fly%20Sky%20Tourism%2C%20I%20want%20details%20for%20the%20Grand%20Caucasus%2010%20Days%20package." target="_blank" rel="noopener">WhatsApp package</a>
-   </div>
-   <div class="pass" aria-label="Tour summary">
-    <div><b>10 Days / 9 Nights</b><span>Group tour</span></div>
-    <div><b>3 Countries</b><span>Azerbaijan, Georgia, Armenia</span></div>
-    <div><b>From USD 1,153</b><span>per person</span></div>
-    <div><b>2026</b><span>Departures</span></div>
-   </div>
+<section class="hero2" id="hero-top">
+ <svg class="pano" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs><radialGradient id="hs"><stop offset="0" stop-color="#ffe2b0"/><stop offset=".3" stop-color="#f4b563" stop-opacity=".75"/><stop offset="1" stop-color="#f4b563" stop-opacity="0"/></radialGradient>
+  <path id="fp" d="M930 420Q1030 240 1125 340T1335 290"/></defs>
+  <circle cx="1060" cy="520" r="330" fill="url(#hs)"><animate attributeName="r" values="320;345;320" dur="7s" repeatCount="indefinite"/></circle>
+  <path d="M1170 720 1330 360l160 360z" fill="#6a2a46"/><path d="m1330 360-42 92 28-14 22 26 26-30 30 18z" fill="#fff" opacity=".9"/>
+  <path d="M1440 720 1510 540l90 180z" fill="#7a3350"/><path d="m1510 540-20 38 14-6 8 12 12-12 12 6z" fill="#fff" opacity=".85"/>
+  <path d="M600 720 780 530l80 60 130-190 120 170 110-30 90 190z" fill="#561a32"/><path d="m990 400-34 52 24-8 18 24 22-26 22 16z" fill="#fff" opacity=".85"/>
+  <defs><linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2a1230"/><stop offset="1" stop-color="#8a3550"/></linearGradient></defs><g fill="url(#fg)" stroke="#ffcf8a" stroke-opacity=".55" stroke-width="1.5"><path d="M-22 0C-26-60-6-100 6-150 24-100 30-50 22 0Z" transform="translate(880 722) scale(1.25)"/><path d="M-22 0C-26-60-6-100 6-150 24-100 30-50 22 0Z" transform="translate(950 722) scale(1.6)"/><path d="M-22 0C-26-60-6-100 6-150 24-100 30-50 22 0Z" transform="translate(1015 722) scale(1.1)"/></g>
+  <path d="M1030 724Q1125 636 1220 724z" fill="#3a1426"/><g fill="#f3e3cf"><rect x="1108" y="660" width="34" height="20"/><path d="m1111 660 14-24 14 24z" fill="#d8a24a"/><rect x="1123" y="620" width="3" height="18"/></g>
+  <path d="M0 800Q180 740 360 780T720 770T1100 790T1600 750V900H0z" fill="#3a1426"/>
+  <path d="M0 850Q240 800 480 840T960 835T1600 810V900H0z" fill="#1d1620"/>
+  <use href="#fp" fill="none" stroke="#ffd9a0" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="0;-60" dur="3s" repeatCount="indefinite"/></use>
+  <g fill="#ffd9a0" stroke="#1d1620" stroke-width="3"><circle cx="930" cy="420" r="9"/><circle cx="1125" cy="340" r="9"/><circle cx="1335" cy="290" r="9"/></g>
+  <g fill="none" stroke="#ffd9a0" stroke-width="2"><circle cx="930" cy="420" r="9"><animate attributeName="r" values="9;30" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="1125" cy="340" r="9"><animate attributeName="r" values="9;30" dur="2.4s" begin=".8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" begin=".8s" repeatCount="indefinite"/></circle><circle cx="1335" cy="290" r="9"><animate attributeName="r" values="9;30" dur="2.4s" begin="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" begin="1.6s" repeatCount="indefinite"/></circle></g>
+  <g fill="#fff" font-family="Hanken Grotesk,system-ui,sans-serif" font-size="22" font-weight="700" letter-spacing="3"><text x="930" y="382" text-anchor="middle">BAKU</text><text x="1125" y="302" text-anchor="middle">TBILISI</text><text x="1335" y="252" text-anchor="middle">YEREVAN</text></g>
+  <path d="M12 0 -9 9-4 0-9-9z" fill="#fff"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#fp"/></animateMotion></path>
+ </svg>
+ <div class="wrap"><div class="h2in">
+  <p class="eyebrow"><i></i>Featured group departure &middot; 2026</p>
+  <h1>Grand<br>Caucasus <em>Tour</em></h1>
+  <p class="lede">Azerbaijan, Georgia and Armenia in one premium 10 Days / 9 Nights group tour with 4 star hotels, AC transport, professional guides, included dinners and simplified travel for UAE residents.</p>
+  <div class="cta"><a class="btn btn-gold" href="#route">View full itinerary</a><a class="btn btn-ghost" href="https://wa.me/971505596425?text=Hello%20Fly%20Sky%20Tourism%2C%20I%20want%20details%20for%20the%20Grand%20Caucasus%2010%20Days%20package." target="_blank" rel="noopener">WhatsApp package</a></div>
+  <div class="ticket" aria-label="Tour summary">
+   <div class="tk r"><small>Route</small><b>Baku <i>&rarr;</i> Tbilisi <i>&rarr;</i> Yerevan</b></div>
+   <div class="tk"><small>Duration</small><b>10 Days / 9 Nights</b></div>
+   <div class="tk"><small>From</small><b>USD 1,153</b><span>per person, double sharing</span></div>
+   <div class="tk"><small>Departures</small><b>2026</b></div>
   </div>
-  <div class="tri">
-   <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="sc" d="M60 60 m-47 0 a47 47 0 1 1 94 0 a47 47 0 1 1 -94 0"/></defs><text><textPath href="#sc">Grand Caucasus · 10 days · 2026 departures · </textPath></text></svg><b>3<small>countries</small></b></div>
-  <figure class="t1"><img data-srcs="https://unsplash.com/photos/wX_9ZhIErpg/download?w=1000|https://unsplash.com/photos/4QAQOwzxHRk/download?w=1000|https://unsplash.com/photos/CqwICExDNu4/download?w=1000" alt="Flame Towers rising above the Baku skyline"><figcaption><b>Baku</b>Azerbaijan</figcaption></figure>
-   <figure class="t2"><img data-srcs="https://unsplash.com/photos/5iQWgow3_S0/download?w=1400|https://unsplash.com/photos/vep3LTkwuwo/download?w=1400|https://unsplash.com/photos/JuYuMUxpHUM/download?w=1400|https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png" alt="Gergeti Trinity Church on a hilltop below the Caucasus mountains"><figcaption><b>Gergeti</b>Georgia</figcaption></figure>
-   <figure class="t3"><img data-srcs="https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Ararat_and_Khor_Virap,_Ararat_Plain,_Armenia.jpg?width=1000|https://commons.wikimedia.org/wiki/Special:FilePath/Landscape_from_Khor_Virap_Monastery_to_Mount_Ararat.jpg?width=1000|https://unsplash.com/photos/1iCcIYpwHHo/download?w=1000" alt="Khor Virap monastery with Mount Ararat behind it"><figcaption><b>Khor Virap</b>Armenia</figcaption></figure>
-  </div>
- </div>
+ </div></div>
 </section>
 
 <div class="search wrap">
@@ -412,7 +447,7 @@ header.hide{transform:translateY(-130%)}
    </div>
   </div>
   <div>
-   <div class="feature-img"><img data-srcs="https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png|https://unsplash.com/photos/5iQWgow3_S0/download?w=1800|https://unsplash.com/photos/vep3LTkwuwo/download?w=1800" alt="Grand Caucasus package with Gergeti Trinity Church"></div>
+   <div class="feature-img"><svg class="sc" aria-hidden="true"><use href="#sc-gergeti"/></svg><img data-srcs="https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png|https://unsplash.com/photos/5iQWgow3_S0/download?w=1800|https://unsplash.com/photos/vep3LTkwuwo/download?w=1800" alt="Grand Caucasus package with Gergeti Trinity Church"></div>
    <div class="map" id="map">
     <svg viewBox="0 0 400 500" role="img" aria-label="Route from Baku through Tbilisi to Yerevan">
      <path id="pbg" class="path-bg" d="M300 60 C 360 150, 80 170, 120 260 S 330 330, 260 440"/>
@@ -432,15 +467,15 @@ header.hide{transform:translateY(-130%)}
  <div class="wrap">
   <div class="dest-head rv"><div><p class="kicker">Featured group departures</p><h2>Package routes ready to sell</h2></div><p>Each route opens with itinerary options, then complete day-wise packages with photos, inclusions, highlights and pricing.</p></div>
   <div class="dest">
-   <a class="card big" href="#route"><img data-srcs="https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png|https://unsplash.com/photos/5iQWgow3_S0/download?w=1800|https://unsplash.com/photos/vep3LTkwuwo/download?w=1800" alt="Gergeti Trinity Church above the clouds"><div class="in"><h3>Grand Caucasus Tour</h3><p>Azerbaijan, Georgia and Armenia on one premium 10 Days / 9 Nights group program.</p><span class="go">View itinerary</span></div></a>
-   <a class="card" href="#tours" data-q="Azerbaijan"><img data-srcs="https://unsplash.com/photos/wX_9ZhIErpg/download?w=1200|https://unsplash.com/photos/4QAQOwzxHRk/download?w=1200|https://unsplash.com/photos/CqwICExDNu4/download?w=1200" alt="Baku skyline with the Flame Towers at dusk"><div class="in"><h3>Azerbaijan</h3><p>Baku, Gabala and Azerbaijan city breaks.</p><span class="go">View itineraries</span></div></a>
-   <a class="card" href="#tours" data-q="Georgia"><img data-srcs="https://unsplash.com/photos/xVLdFIxcDCc/download?w=1200|https://unsplash.com/photos/spIYDNnINbg/download?w=1200" alt="Old Tbilisi houses with balconies along the river"><div class="in"><h3>Georgia</h3><p>Tbilisi, Gudauri and family holidays.</p><span class="go">View itineraries</span></div></a>
-   <a class="card wide" href="#tours" data-q="Armenia"><img data-srcs="https://commons.wikimedia.org/wiki/Special:FilePath/Landscape_from_Khor_Virap_Monastery_to_Mount_Ararat.jpg?width=1200|https://unsplash.com/photos/1iCcIYpwHHo/download?w=1200" alt="Mount Ararat seen from Khor Virap Monastery"><div class="in"><h3>Armenia</h3><p>Yerevan, Lake Sevan, Cascade Complex and Khor Virap.</p><span class="go">View itineraries</span></div></a>
-   <a class="card" href="#booking" data-q="Dubai"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=75" alt="Dubai skyline with Burj Khalifa" onerror="this.style.display='none'"><div class="in"><h3>Dubai</h3><p>City breaks and transfers.</p><span class="go">Enquire</span></div></a>
-   <a class="card" href="#booking" data-q="Singapore"><img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=75" alt="Singapore Marina Bay at night" onerror="this.style.display='none'"><div class="in"><h3>Singapore</h3><p>City stays and holiday packages.</p><span class="go">Enquire</span></div></a>
-   <a class="card" href="#booking" data-q="Malaysia"><img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=75" alt="Petronas Towers in Kuala Lumpur" onerror="this.style.display='none'"><div class="in"><h3>Malaysia</h3><p>Holiday packages and tours.</p><span class="go">Enquire</span></div></a>
-   <a class="card" href="#booking" data-q="Bali"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=75" alt="Temple on a lake in Bali" onerror="this.style.display='none'"><div class="in"><h3>Bali</h3><p>Holiday packages and private tours.</p><span class="go">Enquire</span></div></a>
-   <a class="card" href="#booking" data-q="Thailand"><img src="https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=75" alt="Longtail boats on a Thai beach" onerror="this.style.display='none'"><div class="in"><h3>Thailand</h3><p>Holiday packages and tours.</p><span class="go">Enquire</span></div></a>
+   <a class="card big" href="#route"><svg class="sc" aria-hidden="true"><use href="#sc-gergeti"/></svg><img data-srcs="https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png|https://unsplash.com/photos/5iQWgow3_S0/download?w=1800|https://unsplash.com/photos/vep3LTkwuwo/download?w=1800" alt="Gergeti Trinity Church above the clouds"><div class="in"><h3>Grand Caucasus Tour</h3><p>Azerbaijan, Georgia and Armenia on one premium 10 Days / 9 Nights group program.</p><span class="go">View itinerary</span></div></a>
+   <a class="card" href="#tours" data-q="Azerbaijan"><svg class="sc" aria-hidden="true"><use href="#sc-baku"/></svg><img data-srcs="https://unsplash.com/photos/wX_9ZhIErpg/download?w=1200|https://unsplash.com/photos/4QAQOwzxHRk/download?w=1200|https://unsplash.com/photos/CqwICExDNu4/download?w=1200" alt="Baku skyline with the Flame Towers at dusk"><div class="in"><h3>Azerbaijan</h3><p>Baku, Gabala and Azerbaijan city breaks.</p><span class="go">View itineraries</span></div></a>
+   <a class="card" href="#tours" data-q="Georgia"><svg class="sc" aria-hidden="true"><use href="#sc-tbilisi"/></svg><img data-srcs="https://unsplash.com/photos/xVLdFIxcDCc/download?w=1200|https://unsplash.com/photos/spIYDNnINbg/download?w=1200" alt="Old Tbilisi houses with balconies along the river"><div class="in"><h3>Georgia</h3><p>Tbilisi, Gudauri and family holidays.</p><span class="go">View itineraries</span></div></a>
+   <a class="card wide" href="#tours" data-q="Armenia"><svg class="sc" aria-hidden="true"><use href="#sc-ararat"/></svg><img data-srcs="https://commons.wikimedia.org/wiki/Special:FilePath/Landscape_from_Khor_Virap_Monastery_to_Mount_Ararat.jpg?width=1200|https://unsplash.com/photos/1iCcIYpwHHo/download?w=1200" alt="Mount Ararat seen from Khor Virap Monastery"><div class="in"><h3>Armenia</h3><p>Yerevan, Lake Sevan, Cascade Complex and Khor Virap.</p><span class="go">View itineraries</span></div></a>
+   <a class="card" href="#booking" data-q="Dubai"><svg class="sc" aria-hidden="true"><use href="#sc-dubai"/></svg><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=75" alt="Dubai skyline with Burj Khalifa" onerror="this.style.display='none'"><div class="in"><h3>Dubai</h3><p>City breaks and transfers.</p><span class="go">Enquire</span></div></a>
+   <a class="card" href="#booking" data-q="Singapore"><svg class="sc" aria-hidden="true"><use href="#sc-singapore"/></svg><img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=75" alt="Singapore Marina Bay at night" onerror="this.style.display='none'"><div class="in"><h3>Singapore</h3><p>City stays and holiday packages.</p><span class="go">Enquire</span></div></a>
+   <a class="card" href="#booking" data-q="Malaysia"><svg class="sc" aria-hidden="true"><use href="#sc-petronas"/></svg><img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=75" alt="Petronas Towers in Kuala Lumpur" onerror="this.style.display='none'"><div class="in"><h3>Malaysia</h3><p>Holiday packages and tours.</p><span class="go">Enquire</span></div></a>
+   <a class="card" href="#booking" data-q="Bali"><svg class="sc" aria-hidden="true"><use href="#sc-bali"/></svg><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=75" alt="Temple on a lake in Bali" onerror="this.style.display='none'"><div class="in"><h3>Bali</h3><p>Holiday packages and private tours.</p><span class="go">Enquire</span></div></a>
+   <a class="card" href="#booking" data-q="Thailand"><svg class="sc" aria-hidden="true"><use href="#sc-thai"/></svg><img src="https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=75" alt="Longtail boats on a Thai beach" onerror="this.style.display='none'"><div class="in"><h3>Thailand</h3><p>Holiday packages and tours.</p><span class="go">Enquire</span></div></a>
   </div>
  </div>
 </section>
@@ -449,12 +484,12 @@ header.hide{transform:translateY(-130%)}
  <div class="wrap">
   <div class="dest-head rv"><div><p class="kicker">Tours only</p><h2>Destination tours ready for direct enquiries</h2></div><p>Day-by-day tour products. Review a tour and send an enquiry straight to the team.</p></div>
   <div>
-   <article class="tour"><div class="im"><img data-srcs="https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png|https://unsplash.com/photos/5iQWgow3_S0/download?w=1800|https://unsplash.com/photos/vep3LTkwuwo/download?w=1800" alt="Gergeti Trinity Church in the Caucasus"></div><div><small>Grand Caucasus · 10 days / 9 nights</small><h3>Grand Caucasus Tour</h3><p>A premium route across Azerbaijan, Georgia and Armenia with Baku, Tbilisi, Gudauri, Lake Sevan and Yerevan.</p></div><div class="act"><div class="price">From USD 1,153 pp</div><a class="btn btn-line" href="#route">View itinerary</a></div></article>
-   <article class="tour"><div class="im"><img data-srcs="https://unsplash.com/photos/wX_9ZhIErpg/download?w=900|https://unsplash.com/photos/4QAQOwzxHRk/download?w=900" alt="Baku skyline at dusk"></div><div><small>Azerbaijan</small><h3>Baku &amp; Gabala Escape</h3><p>An Azerbaijan program covering Baku and Gabala.</p></div><div class="act"><div class="price">On request</div><a class="btn btn-line" data-wa="Baku &amp; Gabala Escape" href="#booking">Request itinerary</a></div></article>
-   <article class="tour"><div class="im"><img data-srcs="https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png|https://unsplash.com/photos/5iQWgow3_S0/download?w=1800|https://unsplash.com/photos/vep3LTkwuwo/download?w=1800" style="object-position:30% 60%" alt="Georgian mountains near Kazbegi"></div><div><small>Georgia</small><h3>Best of Georgia</h3><p>A private Georgia route built around Tbilisi, Gudauri and the Caucasus mountains.</p></div><div class="act"><div class="price">Itinerary available</div><a class="btn btn-line" data-wa="Best of Georgia" href="#booking">Request itinerary</a></div></article>
-   <article class="tour"><div class="im"><img data-srcs="https://unsplash.com/photos/xVLdFIxcDCc/download?w=900|https://unsplash.com/photos/spIYDNnINbg/download?w=900" alt="Tbilisi old town rooftops"></div><div><small>Georgia</small><h3>Short Break of Georgia</h3><p>A compact Georgia break around Old Tbilisi and the Caucasus mountains.</p></div><div class="act"><div class="price">Itinerary available</div><a class="btn btn-line" data-wa="Short Break of Georgia" href="#booking">Request itinerary</a></div></article>
-   <article class="tour"><div class="im"><img data-srcs="https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png|https://unsplash.com/photos/5iQWgow3_S0/download?w=1800|https://unsplash.com/photos/vep3LTkwuwo/download?w=1800" style="object-position:70% 40%" alt="Mountain valley in Georgia in summer"></div><div><small>Georgia</small><h3>Georgia Summer Escape</h3><p>A Georgia summer package with international flights included.</p></div><div class="act"><div class="price">Itinerary available</div><a class="btn btn-line" data-wa="Georgia Summer Escape" href="#booking">Request itinerary</a></div></article>
-   <article class="tour"><div class="im"><img data-srcs="https://commons.wikimedia.org/wiki/Special:FilePath/Landscape_from_Khor_Virap_Monastery_to_Mount_Ararat.jpg?width=700|https://unsplash.com/photos/1iCcIYpwHHo/download?w=900" alt="Mount Ararat behind Khor Virap Monastery"></div><div><small>Armenia</small><h3>Yerevan, Lake Sevan &amp; Heritage Trail</h3><p>An Armenia route featuring Yerevan, the Cascade Complex, Lake Sevan and Khor Virap.</p></div><div class="act"><div class="price">On request</div><a class="btn btn-line" data-wa="Yerevan, Lake Sevan &amp; Heritage Trail" href="#booking">Request itinerary</a></div></article>
+   <article class="tour"><div class="im"><svg class="sc" aria-hidden="true"><use href="#sc-gergeti"/></svg><img data-srcs="https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png|https://unsplash.com/photos/5iQWgow3_S0/download?w=1800|https://unsplash.com/photos/vep3LTkwuwo/download?w=1800" alt="Gergeti Trinity Church in the Caucasus"></div><div><small>Grand Caucasus · 10 days / 9 nights</small><h3>Grand Caucasus Tour</h3><p>A premium route across Azerbaijan, Georgia and Armenia with Baku, Tbilisi, Gudauri, Lake Sevan and Yerevan.</p></div><div class="act"><div class="price">From USD 1,153 pp</div><a class="btn btn-line" href="#route">View itinerary</a></div></article>
+   <article class="tour"><div class="im"><svg class="sc" aria-hidden="true"><use href="#sc-baku"/></svg><img data-srcs="https://unsplash.com/photos/wX_9ZhIErpg/download?w=900|https://unsplash.com/photos/4QAQOwzxHRk/download?w=900" alt="Baku skyline at dusk"></div><div><small>Azerbaijan</small><h3>Baku &amp; Gabala Escape</h3><p>An Azerbaijan program covering Baku and Gabala.</p></div><div class="act"><div class="price">On request</div><a class="btn btn-line" data-wa="Baku &amp; Gabala Escape" href="#booking">Request itinerary</a></div></article>
+   <article class="tour"><div class="im"><svg class="sc" aria-hidden="true"><use href="#sc-gergeti"/></svg><img data-srcs="https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png|https://unsplash.com/photos/5iQWgow3_S0/download?w=1800|https://unsplash.com/photos/vep3LTkwuwo/download?w=1800" style="object-position:30% 60%" alt="Georgian mountains near Kazbegi"></div><div><small>Georgia</small><h3>Best of Georgia</h3><p>A private Georgia route built around Tbilisi, Gudauri and the Caucasus mountains.</p></div><div class="act"><div class="price">Itinerary available</div><a class="btn btn-line" data-wa="Best of Georgia" href="#booking">Request itinerary</a></div></article>
+   <article class="tour"><div class="im"><svg class="sc" aria-hidden="true"><use href="#sc-tbilisi"/></svg><img data-srcs="https://unsplash.com/photos/xVLdFIxcDCc/download?w=900|https://unsplash.com/photos/spIYDNnINbg/download?w=900" alt="Tbilisi old town rooftops"></div><div><small>Georgia</small><h3>Short Break of Georgia</h3><p>A compact Georgia break around Old Tbilisi and the Caucasus mountains.</p></div><div class="act"><div class="price">Itinerary available</div><a class="btn btn-line" data-wa="Short Break of Georgia" href="#booking">Request itinerary</a></div></article>
+   <article class="tour"><div class="im"><svg class="sc" aria-hidden="true"><use href="#sc-gergeti"/></svg><img data-srcs="https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png|https://unsplash.com/photos/5iQWgow3_S0/download?w=1800|https://unsplash.com/photos/vep3LTkwuwo/download?w=1800" style="object-position:70% 40%" alt="Mountain valley in Georgia in summer"></div><div><small>Georgia</small><h3>Georgia Summer Escape</h3><p>A Georgia summer package with international flights included.</p></div><div class="act"><div class="price">Itinerary available</div><a class="btn btn-line" data-wa="Georgia Summer Escape" href="#booking">Request itinerary</a></div></article>
+   <article class="tour"><div class="im"><svg class="sc" aria-hidden="true"><use href="#sc-ararat"/></svg><img data-srcs="https://commons.wikimedia.org/wiki/Special:FilePath/Landscape_from_Khor_Virap_Monastery_to_Mount_Ararat.jpg?width=700|https://unsplash.com/photos/1iCcIYpwHHo/download?w=900" alt="Mount Ararat behind Khor Virap Monastery"></div><div><small>Armenia</small><h3>Yerevan, Lake Sevan &amp; Heritage Trail</h3><p>An Armenia route featuring Yerevan, the Cascade Complex, Lake Sevan and Khor Virap.</p></div><div class="act"><div class="price">On request</div><a class="btn btn-line" data-wa="Yerevan, Lake Sevan &amp; Heritage Trail" href="#booking">Request itinerary</a></div></article>
   </div>
  </div>
 </section>
@@ -480,7 +515,7 @@ header.hide{transform:translateY(-130%)}
 
 <section class="founder">
  <div class="grid">
-  <div class="ph"><img src="https://www.flyskytourism.com/assets/founder-shujath-ali.png" alt="Shujath Ali, Founder and Managing Director of Fly Sky Tourism" onerror="this.style.display='none'"></div>
+  <div class="ph"><div class="mono" aria-hidden="true">SA</div><img src="https://www.flyskytourism.com/assets/founder-shujath-ali.png" alt="Shujath Ali, Founder and Managing Director of Fly Sky Tourism" onerror="this.style.display='none'"></div>
   <div class="tx rv">
    <p class="kicker" style="color:var(--saffron)">Meet our founder</p>
    <h2>Shujath Ali</h2>
@@ -565,9 +600,9 @@ header.hide{transform:translateY(-130%)}
  var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  var hd=$('#top');
- $$('img[data-srcs]').forEach(function(im){var L=im.dataset.srcs.split('|'),i=0,t;
-  function go(){clearTimeout(t);if(i>=L.length){im.style.display='none';return}im.src=L[i++];t=setTimeout(function(){if(!(im.complete&&im.naturalWidth))go()},i===1?8000:10000)}
-  im.addEventListener('load',function(){clearTimeout(t)});im.addEventListener('error',go);go()});
+ $$('img[data-srcs]').forEach(function(im){var L=im.dataset.srcs.split('|'),i=0,t;im.referrerPolicy='no-referrer';
+  function go(){clearTimeout(t);if(i>=L.length){im.style.display='none';return}im.src=L[i++];t=setTimeout(go,5000)}
+  im.addEventListener('load',function(){clearTimeout(t);if(im.naturalWidth>40)im.classList.add('ld');else go()});im.addEventListener('error',go);go()});
 
  $('#burger').addEventListener('click',function(){hd.classList.toggle('open')});
  $$('.links a').forEach(function(a){a.addEventListener('click',function(){hd.classList.remove('open')})});
@@ -606,16 +641,7 @@ var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){retur
 var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 var hd=$('#top');
 function mk(c,h){var e=document.createElement('div');e.className=c;if(h)e.innerHTML=h;document.body.appendChild(e);return e}
-if(reduce){root.classList.remove('loading');return}
-/* preloader */
-var pre=mk('pre','<div class="pa"></div><div class="pb"></div><div class="pc"><img src="https://www.flyskytourism.com/assets/fly-sky-logo-cropped.jpeg" alt="" onerror="this.style.display=\'none\'"><div class="pn"><b>0</b><small>%</small></div><div class="pbar"><i></i></div><div class="pt">Preparing your journey</div></div>');
-var pn=$('.pn b',pre),pb=$('.pbar i',pre),t0=performance.now(),opened=false;
-function open(){if(opened)return;opened=true;pre.classList.add('go');root.classList.remove('loading');setTimeout(function(){pre.remove()},1700)}
-(function f(t){var k=Math.min(1,(t-t0)/1700),e=1-Math.pow(1-k,3);pn.textContent=Math.round(e*100);pb.style.transform='scaleX('+e+')';if(k<1)requestAnimationFrame(f);else open()})(t0);
-setTimeout(open,5000);
-/* hero title letters */
-$$('.hero h1 .ln>span').forEach(function(sp,li){var t=sp.textContent;sp.textContent='';t.split('').forEach(function(c,i){var e=document.createElement('i');e.textContent=c===' '?'\u00a0':c;e.style.setProperty('--d',li*280+i*48);sp.appendChild(e)})});
-$('.hero h1').classList.add('split');
+if(reduce){return}
 /* heading words */
 var wio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');wio.unobserve(e.target)}})},{threshold:.3});
 $$('main h2').forEach(function(h){if(h.closest('.hero'))return;var w=h.textContent.trim().split(/\s+/);h.setAttribute('aria-label',w.join(' '));h.textContent='';
