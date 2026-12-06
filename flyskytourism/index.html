@@ -45,11 +45,12 @@ header.solid{top:0;background:rgba(29,22,32,.92);backdrop-filter:blur(14px);box-
 .burger span{display:block;width:24px;height:2px;background:#fff;margin:6px auto;transition:.3s}
 /* hero */
 .hero{position:relative;min-height:100svh;color:#fff;display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(160deg,#3a1520,#1d1620)}
-.hero-img{position:absolute;inset:-6% 0 -6%;width:100%;height:112%;object-fit:cover;will-change:transform;animation:settle 2.6s var(--ease) both}
+.hero-img{position:absolute;inset:-6% 0 -6%;width:100%;height:112%;object-fit:cover;object-position:50% 62%;will-change:transform;animation:settle 2.6s var(--ease) both}
 @keyframes settle{from{transform:scale(1.12)}to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,22,32,.55) 0%,rgba(29,22,32,.1) 35%,rgba(29,22,32,.88) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,22,32,.72) 0%,rgba(29,22,32,.35) 45%,rgba(29,22,32,0) 75%),linear-gradient(180deg,rgba(29,22,32,.5) 0%,rgba(29,22,32,0) 30%,rgba(29,22,32,.85) 100%)}
 .hero .wrap{position:relative;z-index:2;padding:9rem 0 3.2rem}
-.hero h1{font-size:clamp(3.2rem,10.5vw,9rem);max-width:11ch}
+.hero h1{font-size:clamp(2.8rem,8vw,7.2rem);max-width:none}
+.hero h1 .ln{white-space:nowrap}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .ln span{display:block;transform:translateY(105%);animation:rise 1.2s var(--ease) forwards}
 .hero h1 .ln:nth-child(2) span{animation-delay:.18s}
@@ -233,7 +234,7 @@ footer .brand img{height:46px}
 
 <main id="home">
 <section class="hero" style="padding:0">
- <img class="hero-img" id="heroImg" data-srcs="https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png|https://unsplash.com/photos/5iQWgow3_S0/download?w=1800|https://unsplash.com/photos/vep3LTkwuwo/download?w=1800" alt="Gergeti Trinity Church standing above the clouds with the Caucasus mountains behind it" fetchpriority="high">
+ <img class="hero-img" id="heroImg" data-srcs="https://unsplash.com/photos/JuYuMUxpHUM/download?w=2000|https://unsplash.com/photos/vep3LTkwuwo/download?w=2000|https://unsplash.com/photos/QkhTlJfQROw/download?w=2000|https://unsplash.com/photos/5iQWgow3_S0/download?w=2000" alt="Gergeti Trinity Church standing above the clouds with the Caucasus mountains behind it" fetchpriority="high">
  <div class="wrap">
   <h1><span class="ln"><span>Grand</span></span><span class="ln"><span>Caucasus Tour</span></span></h1>
   <p class="lede">Azerbaijan, Georgia and Armenia in one premium 10 Days / 9 Nights group tour with 4 star hotels, AC transport, professional guides, included dinners and simplified travel for UAE residents.</p>
