@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Fly Sky Tourism | Redesign demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#7b1425;--wine-deep:#46091a;--dusk:#1d1620;--stone:#f1ebe4;--snow:#fbf8f4;--saffron:#d8a24a;--ink:#2a2127;--mute:#6e626a;
+--serif:'Young Serif',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);color:var(--ink);background:var(--snow);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+.wrap{width:min(1200px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.6vw,3.6rem)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.6rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1.5px solid transparent;cursor:pointer;transition:transform .35s var(--ease),background .3s,color .3s,border-color .3s;font-family:var(--sans)}
+.btn:hover{transform:translateY(-2px)}
+.btn-wine{background:var(--wine);color:#fff}.btn-wine:hover{background:var(--wine-deep)}
+.btn-light{background:#fff;color:var(--wine-deep)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-line{border-color:var(--ink);color:var(--ink)}.btn-line:hover{background:var(--ink);color:#fff}
+.demo-bar{background:var(--dusk);color:#e9dfe4;text-align:center;font-size:.78rem;padding:.5rem 1rem;position:relative;z-index:60}
+.demo-bar b{color:var(--saffron);font-weight:600}
+/* nav */
+header{position:fixed;top:32px;left:0;right:0;z-index:50;transition:background .4s,top .4s,box-shadow .4s}
+header.solid{top:0;background:rgba(29,22,32,.92);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:1rem}
+.brand{display:flex;align-items:center;gap:.7rem;color:#fff}
+.brand img{height:42px;width:auto;border-radius:6px;background:#fff;padding:2px}
+.brand span{font-family:var(--serif);font-size:1.15rem;line-height:1.1}
+.brand small{display:block;font-family:var(--sans);font-size:.68rem;opacity:.75;letter-spacing:.02em}
+.links{display:flex;gap:1.9rem;color:#fff;font-size:.92rem;font-weight:500}
+.links a{opacity:.85;position:relative;padding:.3rem 0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--saffron);transition:width .35s var(--ease)}
+.links a:hover{opacity:1}.links a:hover::after{width:100%}
+.burger{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:#fff;margin:6px auto;transition:.3s}
+/* hero */
+.hero{position:relative;min-height:100svh;color:#fff;display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(160deg,#3a1520,#1d1620)}
+.hero-img{position:absolute;inset:-6% 0 -6%;width:100%;height:112%;object-fit:cover;will-change:transform;animation:settle 2.6s var(--ease) both}
+@keyframes settle{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,22,32,.55) 0%,rgba(29,22,32,.1) 35%,rgba(29,22,32,.88) 100%)}
+.hero .wrap{position:relative;z-index:2;padding:9rem 0 3.2rem}
+.hero h1{font-size:clamp(3.2rem,10.5vw,9rem);max-width:11ch}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln span{display:block;transform:translateY(105%);animation:rise 1.2s var(--ease) forwards}
+.hero h1 .ln:nth-child(2) span{animation-delay:.18s}
+@keyframes rise{to{transform:none}}
+.hero p.lede{max-width:52ch;font-size:clamp(1rem,1.6vw,1.2rem);margin:1.6rem 0 2rem;opacity:0;animation:fade 1s .8s forwards}
+.hero .cta{display:flex;flex-wrap:wrap;gap:.8rem;opacity:0;animation:fade 1s 1s forwards}
+@keyframes fade{to{opacity:1}}
+.pass{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;margin-top:2.6rem;border-top:1px dashed rgba(255,255,255,.4);opacity:0;animation:fade 1s 1.2s forwards}
+.pass div{padding:1rem 2.2rem 0 0;margin-right:2.2rem;border-right:1px dashed rgba(255,255,255,.3)}
+.pass div:last-child{border:0}
+.pass b{display:block;font-family:var(--serif);font-weight:400;font-size:1.5rem}
+.pass span{font-size:.8rem;opacity:.75}
+/* search */
+.search{position:relative;z-index:5;margin-top:-2.6rem}
+.search form{background:#fff;border-radius:22px;box-shadow:0 30px 70px -20px rgba(70,9,26,.35);padding:1.1rem;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:.8rem;align-items:end}
+label{display:block;font-size:.76rem;font-weight:600;color:var(--mute);margin-bottom:.25rem}
+select,input,textarea{width:100%;font:inherit;font-size:.95rem;padding:.8rem .9rem;border:1.5px solid #e4dbd6;border-radius:12px;background:var(--snow);color:var(--ink);transition:border-color .25s}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--wine)}
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#e6ddd6;margin:3.5rem 0 0;border-radius:18px;overflow:hidden}
+.trust div{background:var(--snow);padding:1.4rem 1.5rem}
+.trust b{font-family:var(--serif);font-weight:400;font-size:1.7rem;color:var(--wine);display:block}
+.trust span{font-size:.85rem;color:var(--mute)}
+section{padding:clamp(4.5rem,9vw,8rem) 0}
+.kicker{font-size:.86rem;font-weight:600;color:var(--wine);margin-bottom:.9rem}
+/* route */
+.route{background:var(--dusk);color:#f4ecef;position:relative;overflow:hidden}
+.route .grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.route .sticky{position:sticky;top:110px}
+.route p{color:#cdbfc6;max-width:48ch;margin:1.2rem 0 1.6rem}
+.map{position:relative;width:100%;aspect-ratio:4/5;max-height:640px}
+.map svg{width:100%;height:100%;overflow:visible}
+.path-bg{stroke:rgba(255,255,255,.14);stroke-width:2;fill:none;stroke-dasharray:3 9;stroke-linecap:round}
+.path-fg{stroke:var(--saffron);stroke-width:3.5;fill:none;stroke-linecap:round}
+.node circle{fill:var(--dusk);stroke:rgba(255,255,255,.3);stroke-width:2;transition:.5s var(--ease)}
+.node.on circle{fill:var(--saffron);stroke:var(--saffron);transform-box:fill-box;transform-origin:center;transform:scale(1.25)}
+.node text{fill:#fff;font-family:var(--serif);font-size:25px}
+.node .n{fill:#cdbfc6;font-family:var(--sans);font-size:15px}
+.node{opacity:.45;transition:opacity .5s}.node.on{opacity:1}
+.stops{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.12);border-radius:14px;overflow:hidden;margin:0 0 1.6rem}
+.stops div{background:var(--dusk);padding:1rem 1.1rem}
+.stops b{font-family:var(--serif);font-weight:400;font-size:1.4rem;display:block;color:var(--saffron)}
+.stops span{font-size:.82rem;color:#cdbfc6}
+.fare{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.fare div{border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:1rem}
+.fare span{font-size:.78rem;color:#cdbfc6;display:block}
+.fare b{font-family:var(--serif);font-weight:400;font-size:1.55rem}
+.incl{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0}
+.incl li{list-style:none;font-size:.84rem;padding:.4rem .85rem;border-radius:999px;background:rgba(255,255,255,.08)}
+.feature-img{border-radius:22px;overflow:hidden;margin-bottom:1.6rem;aspect-ratio:16/10;background:linear-gradient(150deg,#5a1a2b,#2b1f2d)}
+.feature-img img{width:100%;height:100%;object-fit:cover}
+/* destinations */
+.dest-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2.6rem}
+.dest-head p{max-width:42ch;color:var(--mute)}
+.dest{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
+.card{position:relative;border-radius:20px;overflow:hidden;color:#fff;min-height:300px;background:linear-gradient(150deg,#6b1d30,#2b1f2d);cursor:pointer;isolation:isolate;grid-column:span 3}
+.card.big{grid-column:span 6;grid-row:span 2;min-height:620px}
+.card.wide{grid-column:span 6}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.1s var(--ease)}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(29,22,32,0) 35%,rgba(29,22,32,.88));transition:opacity .4s}
+.card:hover img{transform:scale(1.07)}
+.card .in{position:absolute;left:0;right:0;bottom:0;padding:1.4rem}
+.card h3{font-size:1.7rem}
+.card.big h3{font-size:2.6rem}
+.card p{font-size:.86rem;opacity:.85;max-height:0;overflow:hidden;transition:max-height .5s var(--ease),margin .5s;margin:0}
+.card:hover p,.card:focus-within p,.card.big p{max-height:90px;margin-top:.5rem}
+.card .go{display:inline-block;margin-top:.8rem;font-size:.84rem;font-weight:600;color:var(--saffron)}
+/* tours */
+.tours{background:var(--stone)}
+.tour{display:grid;grid-template-columns:230px 1fr auto;gap:1.6rem;align-items:center;padding:1.2rem 0;border-top:1px solid #d9cec6;transition:padding .4s var(--ease),background .4s}
+.tour:last-child{border-bottom:1px solid #d9cec6}
+.tour:hover{padding-left:1rem}
+.tour .im{border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:linear-gradient(150deg,#6b1d30,#2b1f2d)}
+.tour img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.tour:hover img{transform:scale(1.08)}
+.tour small{font-size:.8rem;color:var(--wine);font-weight:600}
+.tour h3{font-size:clamp(1.5rem,2.6vw,2.2rem);margin:.2rem 0 .4rem}
+.tour p{color:var(--mute);font-size:.94rem;max-width:58ch}
+.tour .price{font-family:var(--serif);font-size:1.2rem;color:var(--wine);text-align:right;margin-bottom:.6rem}
+/* about */
+.about .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.about p{color:var(--mute);margin-top:1.1rem;max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:2.4rem 0}
+.stats b{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3rem);color:var(--wine);display:block;line-height:1}
+.stats span{font-size:.82rem;color:var(--mute)}
+.exp{columns:2;column-gap:2rem;list-style:none}
+.exp li{break-inside:avoid;padding:.55rem 0 .55rem 1.5rem;position:relative;font-size:.92rem;border-bottom:1px solid #eadfd9}
+.exp li::before{content:"";position:absolute;left:0;top:1.05rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--wine)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.chips span{padding:.45rem .95rem;border:1.5px solid var(--wine);color:var(--wine);border-radius:999px;font-size:.84rem;font-weight:600}
+/* founder */
+.founder{background:var(--wine-deep);color:#fff;padding:0}
+.founder .grid{display:grid;grid-template-columns:.8fr 1.2fr;align-items:stretch}
+.founder .ph{min-height:560px;background:linear-gradient(150deg,#7b1425,#2b1f2d)}
+.founder .ph img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.founder .tx{padding:clamp(3rem,7vw,6rem) clamp(1.5rem,5vw,5rem)}
+.founder p{color:#e7d3d9;margin-top:1rem;max-width:58ch;font-size:.97rem}
+.founder blockquote{margin-top:2rem;padding-left:1.4rem;border-left:3px solid var(--saffron);font-family:var(--serif);font-size:clamp(1.05rem,1.8vw,1.3rem);line-height:1.5}
+.founder cite{display:block;margin-top:1rem;font-family:var(--sans);font-style:normal;font-size:.86rem;color:#e7d3d9}
+/* why */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:3rem;border-top:1px solid #dcd1ca}
+.why-grid div{padding:1.8rem 1.6rem 1.8rem 0;border-bottom:1px solid #dcd1ca}
+.why-grid div:nth-child(3n+2),.why-grid div:nth-child(3n){padding-left:1.6rem;border-left:1px solid #dcd1ca}
+.why-grid h3{font-size:1.25rem;margin-bottom:.5rem;line-height:1.2}
+.why-grid p{font-size:.9rem;color:var(--mute)}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:3rem}
+.mv div{background:var(--stone);border-radius:20px;padding:2rem}
+.mv h3{font-size:1.5rem;margin:.4rem 0 .7rem}.mv p{color:var(--mute);font-size:.94rem}
+/* cta */
+.band{background:var(--wine);color:#fff;border-radius:28px;padding:clamp(2.4rem,6vw,4.5rem);display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;border:60px solid rgba(255,255,255,.06)}
+.band h2{max-width:16ch;font-size:clamp(1.9rem,4vw,3.2rem)}
+.band p{max-width:46ch;opacity:.88;margin-top:.9rem}
+/* booking */
+.booking .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,5rem)}
+.booking p.sub{color:var(--mute);margin-top:1rem;max-width:44ch}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+.tabs button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid #d9cec6;background:none;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;transition:.25s}
+.tabs button.on,.tabs button:hover{background:var(--wine);border-color:var(--wine);color:#fff}
+.form{background:#fff;border-radius:24px;padding:clamp(1.4rem,3vw,2.4rem);box-shadow:0 30px 70px -30px rgba(70,9,26,.3);display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form .full{grid-column:1/-1}
+.ok{display:none;grid-column:1/-1;color:#2f6b3f;font-weight:600;font-size:.9rem}
+.api{background:var(--stone)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem;counter-reset:s}
+.steps div{counter-increment:s;background:#fff;border-radius:18px;padding:1.6rem;position:relative}
+.steps div::before{content:counter(s);font-family:var(--serif);font-size:2.4rem;color:var(--wine);display:block;line-height:1}
+.steps b{display:block;margin-top:.6rem}
+.steps span{font-size:.88rem;color:var(--mute)}
+footer{background:var(--dusk);color:#d8ccd2;padding:3.5rem 0 2rem}
+footer .row{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+footer a{display:block;margin-bottom:.4rem;transition:color .2s}footer a:hover{color:var(--saffron)}
+footer .brand img{height:46px}
+.softo{display:flex;align-items:center;gap:.7rem;margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.12);font-size:.8rem;opacity:.85}
+.softo img{height:26px;width:auto;background:#fff;border-radius:6px;padding:3px 6px}
+/* reveal for non-hero */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:980px){
+ .links,.nav .btn{display:none}.burger{display:block}
+ header.open .links{display:flex;position:absolute;top:74px;left:0;right:0;flex-direction:column;background:var(--dusk);padding:1.4rem 6%;gap:1.1rem}
+ .search form{grid-template-columns:1fr 1fr}.search form .btn{grid-column:1/-1;justify-content:center}
+ .trust,.stats{grid-template-columns:repeat(2,1fr)}
+ .route .grid,.about .grid,.founder .grid,.booking .grid{grid-template-columns:1fr}
+ .route .sticky{position:static}
+ .map{max-height:520px}
+ .card,.card.wide{grid-column:span 6}.card.big{grid-column:span 12;grid-row:auto;min-height:420px}
+ .tour{grid-template-columns:150px 1fr}.tour .act{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}.tour .price{margin:0;text-align:left}
+ .why-grid{grid-template-columns:1fr 1fr}.why-grid div:nth-child(n){padding:1.5rem 1rem 1.5rem 0;border-left:0}.why-grid div:nth-child(even){padding-left:1rem;border-left:1px solid #dcd1ca}
+ .founder .ph{min-height:420px}.steps{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .hero .wrap{padding-bottom:2.2rem}
+ .pass{grid-template-columns:1fr 1fr;gap:0}.pass div{padding:.8rem 0;margin:0;border:0}
+ .search form{grid-template-columns:1fr}
+ .fare,.stops{grid-template-columns:1fr}
+ .card,.card.wide{grid-column:span 12;min-height:260px}
+ .tour{grid-template-columns:1fr}
+ .exp{columns:1}.mv,.form{grid-template-columns:1fr}.why-grid{grid-template-columns:1fr}
+ .why-grid div:nth-child(n){padding:1.3rem 0;border-left:0}
+ .stats{grid-template-columns:1fr 1fr}.brand small{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.hero h1 .ln span,.hero p.lede,.hero .cta,.pass{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo project prepared by <b>Softosync</b> for Fly Sky Tourism</div>
+
+<header id="top">
+ <div class="wrap nav">
+  <a class="brand" href="#home" aria-label="Fly Sky Tourism home">
+   <img src="https://www.flyskytourism.com/assets/fly-sky-logo-cropped.jpeg" alt="Fly Sky Tourism logo" onerror="this.style.display='none'">
+   <span>Fly Sky Tourism<small>Tourism &amp; Transport DMC</small></span>
+  </a>
+  <nav class="links" aria-label="Main">
+   <a href="#packages">Packages</a><a href="#tours">Tours</a><a href="#about">About</a><a href="#why">Why us</a><a href="#booking">Booking</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-light" href="https://wa.me/971505596425" target="_blank" rel="noopener">WhatsApp</a>
+  <button class="burger" aria-label="Open menu" id="burger"><span></span><span></span></button>
+ </div>
+</header>
+
+<main id="home">
+<section class="hero" style="padding:0">
+ <img class="hero-img" id="heroImg" src="https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png" alt="Gergeti Trinity Church standing above the clouds with the Caucasus mountains behind it" fetchpriority="high">
+ <div class="wrap">
+  <h1><span class="ln"><span>Grand</span></span><span class="ln"><span>Caucasus Tour</span></span></h1>
+  <p class="lede">Azerbaijan, Georgia and Armenia in one premium 10 Days / 9 Nights group tour with 4 star hotels, AC transport, professional guides, included dinners and simplified travel for UAE residents.</p>
+  <div class="cta">
+   <a class="btn btn-light" href="#route">View full itinerary</a>
+   <a class="btn btn-ghost" href="https://wa.me/971505596425?text=Hello%20Fly%20Sky%20Tourism%2C%20I%20want%20details%20for%20the%20Grand%20Caucasus%2010%20Days%20package." target="_blank" rel="noopener">WhatsApp package</a>
+  </div>
+  <div class="pass" aria-label="Tour summary">
+   <div><b>10 Days / 9 Nights</b><span>Group tour</span></div>
+   <div><b>3 Countries</b><span>Azerbaijan, Georgia, Armenia</span></div>
+   <div><b>From USD 1,153</b><span>per person</span></div>
+   <div><b>2026</b><span>Departures</span></div>
+  </div>
+ </div>
+</section>
+
+<div class="search wrap">
+ <form id="quick" aria-label="Check options">
+  <div><label for="qs">Service</label><select id="qs"><option>Holiday package</option><option>Tour activity</option><option>Flight enquiry</option><option>Hotel only</option></select></div>
+  <div><label for="qd">Destination</label><select id="qd"><option>Grand Caucasus</option><option>Azerbaijan</option><option>Georgia</option><option>Armenia</option><option>Dubai</option><option>Singapore</option><option>Malaysia</option><option>Bali</option><option>Thailand</option></select></div>
+  <div><label for="qt">Travel date</label><input type="date" id="qt"></div>
+  <div><label for="qg">Guests</label><input type="number" id="qg" min="1" value="2"></div>
+  <button class="btn btn-wine" type="submit">Check options</button>
+ </form>
+ <div class="trust">
+  <div><b>12+ Years</b><span>Travel industry experience</span></div>
+  <div><b>1,500+</b><span>Passengers coordinated in large operations</span></div>
+  <div><b>Global DMC</b><span>Trusted destination partner network</span></div>
+  <div><b>24/7 Support</b><span>Assistance before, during and after travel</span></div>
+ </div>
+</div>
+
+<section class="route" id="route">
+ <div class="wrap grid">
+  <div>
+   <div class="sticky">
+    <p class="kicker" style="color:var(--saffron)">Featured group departure</p>
+    <h2>Three capitals, one ready-to-sell itinerary</h2>
+    <p>Standard group size 30 people, premium 4 star selected properties, guides in all destinations, border handling, Gergeti 4x4, Tbilisi cable car and a Georgian folk show dinner.</p>
+    <div class="stops"><div><b>3 nights</b><span>Azerbaijan</span></div><div><b>4 nights</b><span>Georgia</span></div><div><b>2 nights</b><span>Armenia</span></div></div>
+    <div class="fare"><div><span>Double sharing</span><b>USD 1,153</b></div><div><span>Triple sharing</span><b>USD 1,185</b></div><div><span>Single sharing</span><b>USD 1,493</b></div></div>
+    <ul class="incl"><li>9 breakfasts</li><li>9 premium dinners</li><li>4 star hotels</li><li>AC transport</li><li>Professional guides</li><li>Border handling</li></ul>
+    <a class="btn btn-light" href="https://wa.me/971505596425?text=Hello%20Fly%20Sky%20Tourism%2C%20please%20send%20the%20complete%20Grand%20Caucasus%20itinerary." target="_blank" rel="noopener">Open complete itinerary</a>
+   </div>
+  </div>
+  <div>
+   <div class="feature-img"><img src="https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png" alt="Grand Caucasus package with Gergeti Trinity Church" loading="lazy" onerror="this.style.display='none'"></div>
+   <div class="map" id="map">
+    <svg viewBox="0 0 400 500" role="img" aria-label="Route from Baku through Tbilisi to Yerevan">
+     <path id="pbg" class="path-bg" d="M300 60 C 360 150, 80 170, 120 260 S 330 330, 260 440"/>
+     <path id="pfg" class="path-fg" d="M300 60 C 360 150, 80 170, 120 260 S 330 330, 260 440"/>
+     <g class="node" id="n0"><circle cx="300" cy="60" r="11"/><text x="170" y="56">Baku</text><text class="n" x="170" y="78">Azerbaijan · 3 nights</text></g>
+     <g class="node" id="n1"><circle cx="120" cy="260" r="11"/><text x="145" y="256">Tbilisi</text><text class="n" x="145" y="278">Georgia · 4 nights</text></g>
+     <g class="node" id="n2"><circle cx="260" cy="440" r="11"/><text x="60" y="436">Yerevan</text><text class="n" x="60" y="458">Armenia · 2 nights</text></g>
+    </svg>
+   </div>
+   <div class="incl"><li style="list-style:none">Flame Towers</li><li style="list-style:none">Heydar Aliyev Center</li><li style="list-style:none">Old City Baku</li><li style="list-style:none">Gergeti Trinity Church</li><li style="list-style:none">Old Tbilisi</li><li style="list-style:none">Gudauri</li><li style="list-style:none">Lake Sevan</li><li style="list-style:none">Cascade Complex</li><li style="list-style:none">Khor Virap</li></div>
+  </div>
+ </div>
+</section>
+
+<section id="packages">
+ <div class="wrap">
+  <div class="dest-head rv"><div><p class="kicker">Featured group departures</p><h2>Package routes ready to sell</h2></div><p>Each route opens with itinerary options, then complete day-wise packages with photos, inclusions, highlights and pricing.</p></div>
+  <div class="dest rv">
+   <a class="card big" href="#route"><img src="https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png" alt="Gergeti Trinity Church above the clouds" loading="lazy" onerror="this.style.display='none'"><div class="in"><h3>Grand Caucasus Tour</h3><p>Azerbaijan, Georgia and Armenia on one premium 10 Days / 9 Nights group program.</p><span class="go">View itinerary</span></div></a>
+   <a class="card" href="#tours" data-q="Azerbaijan"><img src="https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=900&q=75" alt="Baku skyline with the Flame Towers at dusk" loading="lazy" onerror="this.style.display='none'"><div class="in"><h3>Azerbaijan</h3><p>Baku, Gabala and Azerbaijan city breaks.</p><span class="go">View itineraries</span></div></a>
+   <a class="card" href="#tours" data-q="Georgia"><img src="https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=900&q=75" alt="Old Tbilisi houses with balconies along the river" loading="lazy" onerror="this.style.display='none'"><div class="in"><h3>Georgia</h3><p>Tbilisi, Gudauri and family holidays.</p><span class="go">View itineraries</span></div></a>
+   <a class="card wide" href="#tours" data-q="Armenia"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Landscape_from_Khor_Virap_Monastery_to_Mount_Ararat.jpg?width=1200" alt="Mount Ararat seen from Khor Virap Monastery" loading="lazy" onerror="this.style.display='none'"><div class="in"><h3>Armenia</h3><p>Yerevan, Lake Sevan, Cascade Complex and Khor Virap.</p><span class="go">View itineraries</span></div></a>
+   <a class="card" href="#booking" data-q="Dubai"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=75" alt="Dubai skyline with Burj Khalifa" loading="lazy" onerror="this.style.display='none'"><div class="in"><h3>Dubai</h3><p>City breaks and transfers.</p><span class="go">Enquire</span></div></a>
+   <a class="card" href="#booking" data-q="Singapore"><img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=75" alt="Singapore Marina Bay at night" loading="lazy" onerror="this.style.display='none'"><div class="in"><h3>Singapore</h3><p>City stays and holiday packages.</p><span class="go">Enquire</span></div></a>
+   <a class="card" href="#booking" data-q="Malaysia"><img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=75" alt="Petronas Towers in Kuala Lumpur" loading="lazy" onerror="this.style.display='none'"><div class="in"><h3>Malaysia</h3><p>Holiday packages and tours.</p><span class="go">Enquire</span></div></a>
+   <a class="card" href="#booking" data-q="Bali"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=75" alt="Temple on a lake in Bali" loading="lazy" onerror="this.style.display='none'"><div class="in"><h3>Bali</h3><p>Holiday packages and private tours.</p><span class="go">Enquire</span></div></a>
+   <a class="card" href="#booking" data-q="Thailand"><img src="https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=75" alt="Longtail boats on a Thai beach" loading="lazy" onerror="this.style.display='none'"><div class="in"><h3>Thailand</h3><p>Holiday packages and tours.</p><span class="go">Enquire</span></div></a>
+  </div>
+ </div>
+</section>
+
+<section class="tours" id="tours">
+ <div class="wrap">
+  <div class="dest-head rv"><div><p class="kicker">Tours only</p><h2>Destination tours ready for direct enquiries</h2></div><p>Day-by-day tour products. Review a tour and send an enquiry straight to the team.</p></div>
+  <div class="rv">
+   <article class="tour"><div class="im"><img src="https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png" alt="Gergeti Trinity Church in the Caucasus" loading="lazy" onerror="this.style.display='none'"></div><div><small>Grand Caucasus · 10 days / 9 nights</small><h3>Grand Caucasus Tour</h3><p>A premium route across Azerbaijan, Georgia and Armenia with Baku, Tbilisi, Gudauri, Lake Sevan and Yerevan.</p></div><div class="act"><div class="price">From USD 1,153 pp</div><a class="btn btn-line" href="#route">View itinerary</a></div></article>
+   <article class="tour"><div class="im"><img src="https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=700&q=75" alt="Baku skyline at dusk" loading="lazy" onerror="this.style.display='none'"></div><div><small>Azerbaijan</small><h3>Baku &amp; Gabala Escape</h3><p>An Azerbaijan program covering Baku and Gabala.</p></div><div class="act"><div class="price">On request</div><a class="btn btn-line" data-wa="Baku &amp; Gabala Escape" href="#booking">Request itinerary</a></div></article>
+   <article class="tour"><div class="im"><img src="https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png" style="object-position:30% 60%" alt="Georgian mountains near Kazbegi" loading="lazy" onerror="this.style.display='none'"></div><div><small>Georgia</small><h3>Best of Georgia</h3><p>A private Georgia route built around Tbilisi, Gudauri and the Caucasus mountains.</p></div><div class="act"><div class="price">Itinerary available</div><a class="btn btn-line" data-wa="Best of Georgia" href="#booking">Request itinerary</a></div></article>
+   <article class="tour"><div class="im"><img src="https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=700&q=75" alt="Tbilisi old town rooftops" loading="lazy" onerror="this.style.display='none'"></div><div><small>Georgia</small><h3>Short Break of Georgia</h3><p>A compact Georgia break around Old Tbilisi and the Caucasus mountains.</p></div><div class="act"><div class="price">Itinerary available</div><a class="btn btn-line" data-wa="Short Break of Georgia" href="#booking">Request itinerary</a></div></article>
+   <article class="tour"><div class="im"><img src="https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png" style="object-position:70% 40%" alt="Mountain valley in Georgia in summer" loading="lazy" onerror="this.style.display='none'"></div><div><small>Georgia</small><h3>Georgia Summer Escape</h3><p>A Georgia summer package with international flights included.</p></div><div class="act"><div class="price">Itinerary available</div><a class="btn btn-line" data-wa="Georgia Summer Escape" href="#booking">Request itinerary</a></div></article>
+   <article class="tour"><div class="im"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Landscape_from_Khor_Virap_Monastery_to_Mount_Ararat.jpg?width=700" alt="Mount Ararat behind Khor Virap Monastery" loading="lazy" onerror="this.style.display='none'"></div><div><small>Armenia</small><h3>Yerevan, Lake Sevan &amp; Heritage Trail</h3><p>An Armenia route featuring Yerevan, the Cascade Complex, Lake Sevan and Khor Virap.</p></div><div class="act"><div class="price">On request</div><a class="btn btn-line" data-wa="Yerevan, Lake Sevan &amp; Heritage Trail" href="#booking">Request itinerary</a></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="wrap grid">
+  <div class="rv">
+   <p class="kicker">About Fly Sky Tourism &amp; Transport</p>
+   <h2>International travel expertise with hands-on destination management</h2>
+   <p>Fly Sky Tourism &amp; Transport is an international travel company with operations and partnerships across the United Arab Emirates and Georgia, providing comprehensive travel solutions for leisure travelers, corporate clients, travel agents and tour operators worldwide.</p>
+   <p>With over 12 years of professional experience, the team specializes in destination management, group travel, FIT holidays, MICE events, transportation services and tailor-made travel experiences. Groups have ranged from private parties of 15 guests to operations exceeding 1,500 passengers.</p>
+   <div class="stats"><div><b data-n="12" data-s="+">0</b><span>Years of experience</span></div><div><b data-n="1500" data-s="">0</b><span>Passengers in large-scale operations</span></div><div><b data-n="500" data-s="+">0</b><span>Group, corporate, MICE and FIT trips</span></div><div><b>24/7</b><span>Customer support</span></div></div>
+  </div>
+  <div class="rv">
+   <h3 style="font-size:1.6rem;margin-bottom:.8rem">Our experience</h3>
+   <ul class="exp"><li>Managed groups of up to 1,500 passengers</li><li>Groups of 500+, 200+, 100+, 50+ and FIT travelers</li><li>Leisure, corporate, MICE and incentive travel</li><li>Trusted DMC partners worldwide</li><li>Ground handling and destination management</li><li>Dedicated B2B and B2C travel solutions</li></ul>
+   <h3 style="font-size:1.6rem;margin:2.2rem 0 0">Destinations we specialize in</h3>
+   <div class="chips"><span>Georgia</span><span>United Arab Emirates</span><span>Azerbaijan</span><span>Armenia</span><span>Singapore</span><span>Malaysia</span><span>Thailand</span><span>Bali, Indonesia</span></div>
+   <p>Strong destination partnerships and local expertise deliver competitive pricing, reliable transportation, quality accommodation and attentive customer service.</p>
+  </div>
+ </div>
+</section>
+
+<section class="founder">
+ <div class="grid">
+  <div class="ph"><img src="https://www.flyskytourism.com/assets/founder-shujath-ali.png" alt="Shujath Ali, Founder and Managing Director of Fly Sky Tourism" loading="lazy" onerror="this.style.display='none'"></div>
+  <div class="tx rv">
+   <p class="kicker" style="color:var(--saffron)">Meet our founder</p>
+   <h2>Shujath Ali</h2>
+   <p style="margin-top:.6rem;color:var(--saffron)">Founder &amp; Managing Director</p>
+   <p>Shujath Ali founded Fly Sky Tourism &amp; Transport to provide reliable, personalized and memorable travel for travelers and travel partners worldwide. He has coordinated travel for thousands of people, from private holidays and FIT bookings to group movements above 1,500 passengers.</p>
+   <p>His commitment to service excellence and strong industry partnerships continues to drive growth across Georgia, the UAE and international markets.</p>
+   <blockquote>Travel is not just about reaching a destination. It is about creating unforgettable memories and meaningful experiences.<cite>Shujath Ali, Founder &amp; Managing Director</cite></blockquote>
+  </div>
+ </div>
+</section>
+
+<section id="why">
+ <div class="wrap">
+  <div class="rv"><p class="kicker">Why choose Fly Sky Tourism &amp; Transport?</p><h2 style="max-width:18ch">Your trusted travel partner for unforgettable journeys</h2></div>
+  <div class="why-grid rv">
+   <div><h3>International travel expertise</h3><p>Destination management, group travel, FIT holidays and corporate travel across multiple destinations.</p></div>
+   <div><h3>Proven group handling</h3><p>Private groups, incentive trips and operations from 15 to over 1,500 passengers.</p></div>
+   <div><h3>Strong global DMC network</h3><p>Trusted partners, hotels and transport providers support every itinerary.</p></div>
+   <div><h3>Competitive &amp; transparent pricing</h3><p>Direct partnerships give strong B2B and B2C rates without compromising quality.</p></div>
+   <div><h3>Reliable transportation</h3><p>Airport transfers, private vehicles and group transport that is safe and comfortable.</p></div>
+   <div><h3>Carefully selected hotels</h3><p>Reputable hotels and service providers chosen for comfort and convenience.</p></div>
+   <div><h3>Dedicated customer support</h3><p>Prompt help before, during and after travel.</p></div>
+   <div><h3>Personalized experiences</h3><p>Itineraries tailored to preferences, budgets, travel styles and special requirements.</p></div>
+   <div><h3>Professional B2B &amp; B2C solutions</h3><p>Flexible solutions for agencies, corporate clients and individual travelers.</p></div>
+  </div>
+  <div class="mv rv">
+   <div><p class="kicker">Our mission</p><h3>Professional, reliable, customer-focused travel</h3><p>To provide exceptional travel experiences through professionalism, reliability and innovation while building long-term partnerships with travelers and travel professionals worldwide.</p></div>
+   <div><p class="kicker">Our vision</p><h3>Recognized excellence in destination management</h3><p>To become a leading international travel and destination management company, recognized for group handling, customer satisfaction and unforgettable journeys.</p></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0">
+ <div class="wrap"><div class="band rv">
+  <div><p class="kicker" style="color:var(--saffron)">Ready to plan?</p><h2>Build a custom package, group movement or partner quote.</h2><p>Share the destination, dates, group size, hotel category and any special requirements. The team will prepare a tailored travel solution.</p></div>
+  <a class="btn btn-light" href="https://wa.me/971505596425?text=Hello%20Fly%20Sky%20Tourism%2C%20I%20would%20like%20a%20travel%20quote." target="_blank" rel="noopener">Request quote on WhatsApp</a>
+ </div></div>
+</section>
+
+<section class="booking" id="booking" style="padding-top:0">
+ <div class="wrap grid">
+  <div class="rv">
+   <p class="kicker">Booking desk</p><h2>Tell us what you need</h2>
+   <p class="sub">One form for packages, tours, flight enquiries and hotel-only requests. Your enquiry opens as a ready-to-send email.</p>
+   <div class="tabs" id="tabs"><button class="on" type="button">Packages</button><button type="button">Tours</button><button type="button">Flights</button><button type="button">Hotels only</button></div>
+  </div>
+  <form class="form rv" id="enq">
+   <div><label for="fn">Full name</label><input id="fn" required autocomplete="name"></div>
+   <div><label for="fp">Phone / WhatsApp</label><input id="fp" type="tel" placeholder="+971 …" autocomplete="tel"></div>
+   <div><label for="fe">Email</label><input id="fe" type="email" autocomplete="email"></div>
+   <div><label for="fs">Service</label><select id="fs"><option>Holiday package</option><option>Tour activity</option><option>Flight enquiry</option><option>Hotel only</option></select></div>
+   <div><label for="fdest">Destination</label><select id="fdest"><option>Grand Caucasus</option><option>Azerbaijan</option><option>Georgia</option><option>Armenia</option><option>Dubai</option><option>Singapore</option><option>Malaysia</option><option>Bali</option><option>Thailand</option></select></div>
+   <div><label for="ft">Travel dates</label><input id="ft" placeholder="e.g. 12–21 October"></div>
+   <div class="full"><label for="fr">Requirements</label><textarea id="fr" rows="3" placeholder="Hotel category, number of guests, special requests"></textarea></div>
+   <div class="full"><button class="btn btn-wine" type="submit">Send enquiry</button></div>
+  </form>
+ </div>
+</section>
+
+<section class="api">
+ <div class="wrap rv">
+  <p class="kicker">API ready structure</p><h2 style="max-width:16ch">Connect suppliers when you are ready</h2>
+  <p style="color:var(--mute);max-width:60ch;margin-top:1rem">Separate flows for flight search, hotel-only bookings, package enquiries and tours. A live backend can later connect Amadeus, Travelport, Hotelbeds, TBO or your preferred supplier.</p>
+  <div class="steps"><div><b>Search request</b><span>Guest picks service, dates and group size.</span></div><div><b>Supplier API</b><span>Live availability and net rates are fetched.</span></div><div><b>Quote &amp; booking</b><span>The team confirms and issues the booking.</span></div></div>
+ </div>
+</section>
+</main>
+
+<footer id="contact">
+ <div class="wrap">
+  <div class="row">
+   <div><a class="brand" href="#home"><img src="https://www.flyskytourism.com/assets/fly-sky-logo-cropped.jpeg" alt="Fly Sky Tourism logo" onerror="this.style.display='none'"><span>Fly Sky Tourism<small>Packages, tours, flight enquiries and hotel-only bookings.</small></span></a></div>
+   <div><a href="tel:+971505596425">UAE: +971 50 559 6425</a><a href="tel:+995511553024">Georgia: +995 511 55 30 24</a><a href="mailto:info.flyskytourism@gmail.com">info.flyskytourism@gmail.com</a></div>
+   <div style="font-size:.8rem;opacity:.7;max-width:26ch">Armenia image: Khor Virap Monastery and Mount Ararat, via Wikimedia Commons.</div>
+  </div>
+  <div class="softo"><img src="https://softosync.github.io/client-demos/softosync_logo.png" alt="Softosync logo"><span>Demo project prepared by Softosync. Not the live website.</span></div>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+ var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var hd=$('#top');
+ $('#burger').addEventListener('click',function(){hd.classList.toggle('open')});
+ $$('.links a').forEach(function(a){a.addEventListener('click',function(){hd.classList.remove('open')})});
+ var hero=$('#heroImg'),map=$('#map'),pfg=$('#pfg'),len=pfg.getTotalLength(),nodes=[$('#n0'),$('#n1'),$('#n2')];
+ pfg.style.strokeDasharray=len;pfg.style.strokeDashoffset=len;
+ function tick(){
+  var y=scrollY;hd.classList.toggle('solid',y>40);
+  if(!reduce&&y<innerHeight*1.2)hero.style.transform='translate3d(0,'+(y*.18)+'px,0)';
+  var r=map.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height*.95+innerHeight*.15)));
+  if(reduce)p=1;
+  pfg.style.strokeDashoffset=len*(1-p);
+  [0.02,0.45,0.92].forEach(function(t,i){nodes[i].classList.toggle('on',p>=t)});
+ }
+ var ticking=false;addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){tick();ticking=false})}},{passive:true});
+ addEventListener('resize',tick);tick();
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+ $$('.rv').forEach(function(el){io.observe(el)});
+ var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,n=+el.dataset.n,s=el.dataset.s||'',t0=performance.now();
+  (function f(t){var k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=(n>=1000?v.toLocaleString('en-US'):v)+s;if(k<1&&!reduce)requestAnimationFrame(f);else el.textContent=(n>=1000?n.toLocaleString('en-US'):n)+s})(t0);co.unobserve(el)})},{threshold:.6});
+ $$('[data-n]').forEach(function(el){co.observe(el)});
+ var WA='https://wa.me/971505596425?text=';
+ $('#quick').addEventListener('submit',function(e){e.preventDefault();
+  var m='Hello Fly Sky Tourism, I am looking for: '+$('#qs').value+' - '+$('#qd').value+', date: '+($('#qt').value||'flexible')+', guests: '+$('#qg').value+'.';
+  window.open(WA+encodeURIComponent(m),'_blank','noopener')});
+ $$('[data-q]').forEach(function(c){c.addEventListener('click',function(){$('#fdest').value=c.dataset.q})});
+ $$('[data-wa]').forEach(function(b){b.addEventListener('click',function(){var d=b.getAttribute('data-wa').replace(/&amp;/g,'&');$('#fs').value='Tour activity';$('#fr').value='Please send the itinerary for: '+d})});
+ $$('#tabs button').forEach(function(b,i){b.addEventListener('click',function(){$$('#tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$('#fs').selectedIndex=i})});
+ $('#enq').addEventListener('submit',function(e){e.preventDefault();
+  var b='Name: '+$('#fn').value+'\nPhone: '+$('#fp').value+'\nEmail: '+$('#fe').value+'\nService: '+$('#fs').value+'\nDestination: '+$('#fdest').value+'\nDates: '+$('#ft').value+'\nRequirements: '+$('#fr').value;
+  location.href='mailto:info.flyskytourism@gmail.com?subject='+encodeURIComponent('Travel enquiry: '+$('#fdest').value)+'&body='+encodeURIComponent(b)});
+})();
+</script>
+</body>
+</html>
