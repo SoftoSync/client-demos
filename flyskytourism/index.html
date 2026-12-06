@@ -83,6 +83,18 @@ header.solid{top:0;background:rgba(29,22,32,.92);backdrop-filter:blur(14px);box-
 .arch img{width:100%;height:100%;object-fit:cover;object-position:22% 90%;animation:settle 3s var(--ease) both}
 .arch figcaption{position:absolute;left:-1.2rem;bottom:2rem;background:#fff;color:var(--wine-deep);font-size:.82rem;font-weight:600;padding:.6rem 1rem;border-radius:999px;box-shadow:0 12px 30px -10px rgba(0,0,0,.4)}
 @media(max-width:900px){.hero .wrap.hgrid{grid-template-columns:1fr;padding:7.5rem 0 4rem;gap:2.4rem}.arch{justify-self:center;width:min(78%,340px)}.sun{left:62%;bottom:46%;width:34vw}.arch figcaption{left:50%;transform:translateX(-50%);white-space:nowrap}}
+
+.hero .wrap.hgrid{grid-template-columns:1.05fr .95fr}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;align-items:end;justify-self:end;width:min(100%,540px)}
+.tri figure{position:relative;margin:0;overflow:hidden;border-radius:999px 999px 22px 22px;background:linear-gradient(165deg,#7b1425,#2b1f2d);box-shadow:0 40px 70px -30px rgba(0,0,0,.65);animation:up 1.3s var(--ease) both}
+.tri figure::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);background:linear-gradient(180deg,rgba(29,22,32,0) 55%,rgba(29,22,32,.78))}
+.tri img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:settle 3.2s var(--ease) both}
+.t1{aspect-ratio:1/1.75;animation-delay:.5s!important}.t2{aspect-ratio:1/2.25;animation-delay:.7s!important}.t3{aspect-ratio:1/1.95;animation-delay:.9s!important}
+.t1 img{object-position:50% 50%}.t2 img{object-position:24% 100%}.t3 img{object-position:55% 60%}
+.tri figcaption{position:absolute;left:0;right:0;bottom:1.1rem;z-index:2;text-align:center;color:#fff;font-size:.74rem;line-height:1.25;opacity:.92}
+.tri figcaption b{display:block;font-family:var(--serif);font-weight:400;font-size:1.05rem}
+@keyframes up{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.hero .wrap.hgrid{grid-template-columns:1fr}.tri{justify-self:center;width:min(100%,460px);gap:.6rem}.tri figcaption b{font-size:.92rem}}
 /* search */
 .search{position:relative;z-index:5;margin-top:-2.6rem}
 .search form{background:#fff;border-radius:22px;box-shadow:0 30px 70px -20px rgba(70,9,26,.35);padding:1.1rem;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:.8rem;align-items:end}
@@ -279,10 +291,11 @@ footer .brand img{height:46px}
     <div><b>2026</b><span>Departures</span></div>
    </div>
   </div>
-  <figure class="arch">
-   <div class="frame"><img id="heroImg" data-srcs="https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png|https://unsplash.com/photos/5iQWgow3_S0/download?w=1600|https://unsplash.com/photos/vep3LTkwuwo/download?w=1600|https://unsplash.com/photos/JuYuMUxpHUM/download?w=1600" alt="Gergeti Trinity Church on a hilltop in the Caucasus mountains" fetchpriority="high"></div>
-   <figcaption>Gergeti Trinity Church, Georgia</figcaption>
-  </figure>
+  <div class="tri">
+   <figure class="t1"><img data-srcs="https://unsplash.com/photos/wX_9ZhIErpg/download?w=1000|https://unsplash.com/photos/4QAQOwzxHRk/download?w=1000|https://unsplash.com/photos/CqwICExDNu4/download?w=1000" alt="Flame Towers rising above the Baku skyline"><figcaption><b>Baku</b>Azerbaijan</figcaption></figure>
+   <figure class="t2"><img data-srcs="https://unsplash.com/photos/5iQWgow3_S0/download?w=1400|https://unsplash.com/photos/vep3LTkwuwo/download?w=1400|https://unsplash.com/photos/JuYuMUxpHUM/download?w=1400|https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png" alt="Gergeti Trinity Church on a hilltop below the Caucasus mountains"><figcaption><b>Gergeti</b>Georgia</figcaption></figure>
+   <figure class="t3"><img data-srcs="https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Ararat_and_Khor_Virap,_Ararat_Plain,_Armenia.jpg?width=1000|https://commons.wikimedia.org/wiki/Special:FilePath/Landscape_from_Khor_Virap_Monastery_to_Mount_Ararat.jpg?width=1000|https://unsplash.com/photos/1iCcIYpwHHo/download?w=1000" alt="Khor Virap monastery with Mount Ararat behind it"><figcaption><b>Khor Virap</b>Armenia</figcaption></figure>
+  </div>
  </div>
 </section>
 
