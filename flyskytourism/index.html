@@ -362,6 +362,17 @@ img[data-srcs]{opacity:0;transition:opacity .9s}img[data-srcs].ld{opacity:1}
 .dest .card:nth-child(n+5):nth-child(-n+7){grid-column:span 4}.dest .card:nth-child(n+8){grid-column:span 6}
 @media(max-width:980px){.dest .card:nth-child(n){grid-column:span 6}.dest .card.big{grid-column:span 12}.dest .card:nth-child(9){grid-column:span 12}}
 @media(max-width:560px){.dest .card:nth-child(n),.dest .card.big{grid-column:span 12}}
+
+/* v6: hero photo + founder clip */
+.founder .ph{overflow:hidden}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;z-index:0;transform:scale(1.04);transition:opacity 1.2s,transform 6s var(--ease)}
+.hero-photo.ld{transform:scale(1)}
+.hero2::before{background:linear-gradient(90deg,rgba(20,16,26,.82) 0%,rgba(20,16,26,.55) 38%,rgba(20,16,26,.12) 72%),linear-gradient(180deg,rgba(70,9,26,.35),rgba(20,16,26,.1) 45%,rgba(20,16,26,.55) 100%)}
+.hero2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;z-index:1;background:linear-gradient(0deg,rgba(20,16,26,.75),rgba(20,16,26,0));pointer-events:none}
+.pano>*{transition:opacity 1s}
+.hero2.has-photo .pano>:not(.route-ov):not(defs){opacity:0}
+.hero2.has-photo .pano{filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
+@media(max-width:900px){.hero2::before{background:linear-gradient(180deg,rgba(20,16,26,.7),rgba(20,16,26,.35) 60%,rgba(20,16,26,.6))}.hero-photo{object-position:62% 40%}}
 </style>
 </head>
 <body>
@@ -384,6 +395,7 @@ img[data-srcs]{opacity:0;transition:opacity .9s}img[data-srcs].ld{opacity:1}
 
 <main id="home">
 <section class="hero2" id="hero-top">
+ <img class="hero-photo" data-srcs="https://www.flyskytourism.com/assets/destination-banners/georgia-gergeti.png" alt="Gergeti Trinity Church on a hilltop above the clouds in the Caucasus mountains, Georgia" fetchpriority="high">
  <svg class="pano" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
   <defs><radialGradient id="hs"><stop offset="0" stop-color="#ffe2b0"/><stop offset=".3" stop-color="#f4b563" stop-opacity=".75"/><stop offset="1" stop-color="#f4b563" stop-opacity="0"/></radialGradient>
   <path id="fp" d="M930 420Q1030 240 1125 340T1335 290"/></defs>
@@ -395,12 +407,12 @@ img[data-srcs]{opacity:0;transition:opacity .9s}img[data-srcs].ld{opacity:1}
   <path d="M1030 724Q1125 636 1220 724z" fill="#3a1426"/><g fill="#f3e3cf"><rect x="1108" y="660" width="34" height="20"/><path d="m1111 660 14-24 14 24z" fill="#d8a24a"/><rect x="1123" y="620" width="3" height="18"/></g>
   <path d="M0 800Q180 740 360 780T720 770T1100 790T1600 750V900H0z" fill="#3a1426"/>
   <path d="M0 850Q240 800 480 840T960 835T1600 810V900H0z" fill="#1d1620"/>
-  <use href="#fp" fill="none" stroke="#ffd9a0" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="0;-60" dur="3s" repeatCount="indefinite"/></use>
+  <g class="route-ov"><use href="#fp" fill="none" stroke="#ffd9a0" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round"><animate attributeName="stroke-dashoffset" values="0;-60" dur="3s" repeatCount="indefinite"/></use>
   <g fill="#ffd9a0" stroke="#1d1620" stroke-width="3"><circle cx="930" cy="420" r="9"/><circle cx="1125" cy="340" r="9"/><circle cx="1335" cy="290" r="9"/></g>
   <g fill="none" stroke="#ffd9a0" stroke-width="2"><circle cx="930" cy="420" r="9"><animate attributeName="r" values="9;30" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="1125" cy="340" r="9"><animate attributeName="r" values="9;30" dur="2.4s" begin=".8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" begin=".8s" repeatCount="indefinite"/></circle><circle cx="1335" cy="290" r="9"><animate attributeName="r" values="9;30" dur="2.4s" begin="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" begin="1.6s" repeatCount="indefinite"/></circle></g>
   <g fill="#fff" font-family="Hanken Grotesk,system-ui,sans-serif" font-size="22" font-weight="700" letter-spacing="3"><text x="930" y="382" text-anchor="middle">BAKU</text><text x="1125" y="302" text-anchor="middle">TBILISI</text><text x="1335" y="252" text-anchor="middle">YEREVAN</text></g>
   <path d="M12 0 -9 9-4 0-9-9z" fill="#fff"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#fp"/></animateMotion></path>
- </svg>
+ </g></svg>
  <div class="wrap"><div class="h2in">
   <p class="eyebrow"><i></i>Featured group departure &middot; 2026</p>
   <h1>Grand<br>Caucasus <em>Tour</em></h1>
@@ -602,7 +614,7 @@ img[data-srcs]{opacity:0;transition:opacity .9s}img[data-srcs].ld{opacity:1}
  var hd=$('#top');
  $$('img[data-srcs]').forEach(function(im){var L=im.dataset.srcs.split('|'),i=0,t;im.referrerPolicy='no-referrer';
   function go(){clearTimeout(t);if(i>=L.length){im.style.display='none';return}im.src=L[i++];t=setTimeout(go,5000)}
-  im.addEventListener('load',function(){clearTimeout(t);if(im.naturalWidth>40)im.classList.add('ld');else go()});im.addEventListener('error',go);go()});
+  im.addEventListener('load',function(){clearTimeout(t);if(im.naturalWidth>40){im.classList.add('ld');var h=im.closest('.hero2');if(h)h.classList.add('has-photo')}else go()});im.addEventListener('error',go);go()});
 
  $('#burger').addEventListener('click',function(){hd.classList.toggle('open')});
  $$('.links a').forEach(function(a){a.addEventListener('click',function(){hd.classList.remove('open')})});
