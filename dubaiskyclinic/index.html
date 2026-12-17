@@ -18,7 +18,7 @@ img{max-width:100%;display:block}a{color:inherit}
 .wrap{max-width:1200px;margin:0 auto;padding:0 22px}
 h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1}
 .demo{background:var(--n9);color:#aebbdc;font-size:12.5px;text-align:center;padding:6px 12px}
-header{position:sticky;top:0;z-index:40;background:rgba(7,16,38,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+header{position:sticky;top:0;z-index:40;background:#0b1736;border-bottom:1px solid rgba(255,255,255,.08)}
 .nav{display:flex;align-items:center;gap:22px;height:70px}
 .nav img{height:44px;width:auto}
 .nav nav{margin-left:auto;display:none;gap:28px}
@@ -33,31 +33,33 @@ header{position:sticky;top:0;z-index:40;background:rgba(7,16,38,.78);backdrop-fi
 .nav .btn{margin-left:auto;padding:10px 18px;font-size:14px}
 @media(min-width:960px){.nav nav{display:flex}.nav .btn{margin-left:0}}
 /* hero */
-.hero{position:relative;background:linear-gradient(180deg,var(--n9) 0%,var(--n7) 55%,#3b6ab0 100%);color:#fff;overflow:hidden;padding:54px 0 150px}
-.cloud{position:absolute;border-radius:50%;background:rgba(255,255,255,.12);filter:blur(46px);animation:drift 60s linear infinite alternate}
-.c1{width:520px;height:160px;top:12%;left:-8%}.c2{width:620px;height:190px;bottom:8%;right:-10%;animation-duration:80s}.c3{width:360px;height:110px;top:46%;left:34%;animation-duration:70s}
-@keyframes drift{to{transform:translateX(120px)}}
-.hero .wrap{position:relative;display:grid;gap:44px;align-items:center}
-.live{display:inline-flex;align-items:center;gap:9px;font-size:14px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
-.dot{width:9px;height:9px;border-radius:50%;background:#5de08f;box-shadow:0 0 0 0 rgba(93,224,143,.7);animation:pulse 2s infinite}
-.dot.off{background:#f0b45a;animation:none}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(93,224,143,0)}100%{box-shadow:0 0 0 0 rgba(93,224,143,0)}}
-.hero h1{font-size:clamp(44px,7.4vw,86px);margin:22px 0 20px;letter-spacing:-.01em}
-.hero h1 span{display:block;overflow:hidden}
-.hero h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
-.hero h1 span:nth-child(2) i{animation-delay:.12s}.hero h1 span:nth-child(3) i{animation-delay:.24s}
-@keyframes up{to{transform:none}}
-.lead{font-size:clamp(17px,2vw,20px);color:#cbd8f2;max-width:30em}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.pic{position:relative}
-.arch{border-radius:999px 999px 24px 24px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 80px -30px #000;border:1px solid rgba(255,255,255,.2)}
-.arch img{width:100%;height:100%;object-fit:cover}
-.glass{position:absolute;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:12px 16px;font-size:14px;line-height:1.35}
-.glass b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:24px;color:var(--gold2)}
-.g1{left:-10px;bottom:56px}.g2{right:-6px;top:46px}
-@media(min-width:960px){.hero .wrap{grid-template-columns:1.15fr .85fr}.g1{left:-44px}.g2{right:-24px}}
+.hero{background:linear-gradient(180deg,#d9e9f7 0%,#f1f7fc 68%,#fff 100%);color:var(--n8);padding:44px 0 128px}
+.hero .wrap{display:grid;gap:46px;align-items:center}
+.live{display:inline-flex;align-items:center;gap:9px;font-size:14px;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--n7)}
+.dot{width:9px;height:9px;border-radius:50%;background:#2fb26b;box-shadow:0 0 0 0 rgba(47,178,107,.6);animation:pulse 2s infinite}
+.dot.off{background:#e0a042;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(47,178,107,0)}100%{box-shadow:0 0 0 0 rgba(47,178,107,0)}}
+.hero h1{font-size:clamp(38px,5.2vw,70px);color:var(--n8);margin:22px 0 18px;letter-spacing:-.01em}
+.lead{font-size:clamp(17px,1.9vw,20px);color:#3b4766;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.cta .btn{flex:1 1 auto}@media(min-width:600px){.cta .btn{flex:0 0 auto}}
+.hero .btn.line{color:var(--n8);box-shadow:inset 0 0 0 1.5px var(--n8)}
+.hero .btn.line:hover{background:var(--n8);color:#fff}
+.rate{margin-top:22px;font-size:15px;color:#4a5675}
+.rate .stars{color:var(--gold);letter-spacing:3px;margin-right:8px}
+.copy,.pic{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}.pic{animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.pic{position:relative;padding-bottom:30px}
+.pic .ph{border-radius:28px;overflow:hidden;aspect-ratio:3/2;background:#c9d9ea;box-shadow:0 44px 70px -36px rgba(20,38,79,.65)}
+.pic .ph img{width:100%;height:100%;object-fit:cover}
+.card{position:absolute;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 22px 40px -18px rgba(7,16,38,.45);font-size:14px;line-height:1.35;color:#3b4766}
+.card b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:23px;color:var(--n8)}
+.c-a{left:14px;bottom:0}
+.c-b{right:14px;top:-20px;display:flex;align-items:center;gap:12px}
+.c-b b{font-size:20px}
+.av{display:flex}.av img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #fff;margin-left:-11px;background:#d9e2ee}.av img:first-child{margin-left:0}
+@media(min-width:960px){.hero .wrap{grid-template-columns:1fr 1fr}.c-a{left:-30px}.c-b{right:-18px}}
 /* dock */
-.dock{position:relative;z-index:5;margin-top:-92px}
+.dock{position:relative;z-index:5;margin-top:-76px}
 .dock .box{background:#fff;border-radius:22px;box-shadow:0 30px 70px -28px rgba(7,16,38,.55);padding:22px;display:grid;gap:18px}
 .seg{display:inline-flex;background:var(--mist);border-radius:999px;padding:4px;width:max-content}
 .seg button{font:inherit;font-weight:500;border:0;background:transparent;padding:10px 22px;border-radius:999px;cursor:pointer;color:var(--n7)}
@@ -143,10 +145,11 @@ footer a{color:#e6ecf8}
 .by img{height:26px;width:auto;background:#fff;padding:3px 8px;border-radius:6px}
 @media(min-width:800px){footer .wrap{grid-template-columns:1fr auto;align-items:end}}
 /* floor indicator */
-.floor{position:fixed;z-index:35;left:12px;bottom:78px;background:rgba(7,16,38,.9);color:#fff;border:1px solid rgba(210,173,102,.5);border-radius:14px;padding:8px 14px;display:flex;align-items:center;gap:10px;font-size:12px;line-height:1.25}
-.floor b{font-family:Marcellus,serif;font-weight:400;font-size:30px;color:var(--gold2);min-width:2ch;text-align:center}
-.floor .tr{display:none}
-@media(min-width:960px){.floor{left:auto;right:18px;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;padding:14px 12px;text-align:center}.floor .tr{display:block;width:3px;height:120px;background:rgba(255,255,255,.18);border-radius:3px;position:relative}.floor .tr i{position:absolute;left:0;right:0;bottom:0;background:var(--gold);border-radius:3px;height:0}}
+.floor{position:fixed;z-index:35;right:12px;left:auto;bottom:78px;opacity:.95;background:rgba(7,16,38,.92);color:#fff;border:1px solid rgba(210,173,102,.5);border-radius:14px;padding:7px 14px;display:flex;align-items:center;gap:10px;font-size:12px;line-height:1.25}
+.floor b{font-family:Marcellus,serif;font-weight:400;font-size:24px;color:var(--gold2);min-width:2ch;text-align:center}
+.floor .tr{display:block;width:48px;height:3px;background:rgba(255,255,255,.2);border-radius:3px;position:relative;overflow:hidden}
+.floor .tr i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold)}
+@media(min-width:960px){.floor{bottom:20px;left:20px;right:auto}}
 /* mobile bar */
 .mbar{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;background:var(--n9);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));gap:8px}
 .mbar a{padding:13px;text-align:center;border-radius:12px;font-weight:600;text-decoration:none;font-size:15px}
@@ -165,22 +168,20 @@ footer a{color:#e6ecf8}
 </div></header>
 
 <main>
-<section class="hero" style="padding-bottom:150px">
-<div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
-<div class="wrap">
-<div>
+<section class="hero"><div class="wrap">
+<div class="copy">
 <span class="live"><i class="dot" id="dot"></i><span id="open">Open every day, 9:00 AM to 8:00 PM</span></span>
-<h1><span><i>Best Dental Clinic</i></span><span><i>in BurJuman</i></span><span><i>Dubai</i></span></h1>
+<h1>Best Dental Clinic<br>in BurJuman Dubai</h1>
 <p class="lead">Dubai Sky Clinic by Trio Dental Center. Over 20 years of dental care in Dubai, now on the 21st floor of BurJuman Business Tower, with the city outside your window.</p>
 <div class="cta"><a class="btn" href="https://wa.link/2zi3hg">Book on WhatsApp</a><a class="btn line" href="tel:+97143558808">Call 04 355 8808</a></div>
+<div class="rate"><span class="stars" aria-hidden="true">★★★★★</span>Excellent, based on 461 Google reviews</div>
 </div>
 <div class="pic">
-<div class="arch"><img src="https://dubaiskyclinic.com/wp-content/uploads/2025/04/DSCPHOTO-1024x683.jpg" alt="Modern reception of Dubai Sky Clinic with a curved white front desk and minimalist interior"></div>
-<div class="glass g1"><b>Level 21</b>BurJuman Business Tower<br>Free parking</div>
-<div class="glass g2"><b>461</b>Google reviews</div>
+<div class="ph"><img src="https://dubaiskyclinic.com/wp-content/uploads/2025/04/DSCPHOTO-1024x683.jpg" alt="Modern reception of Dubai Sky Clinic with a curved white front desk and minimalist interior"></div>
+<div class="card c-a"><b>Level 21</b>BurJuman Business Tower<br>Free parking</div>
+<div class="card c-b"><div class="av"><img src="https://dubaiskyclinic.com/wp-content/uploads/2026/05/DAN_Dr.-Rabi-Abi-Nader-oral-surgeon-implantologist.jpg" alt="Dr. Rabih Abi Nader"><img src="https://dubaiskyclinic.com/wp-content/uploads/2026/05/Dr.-Rabih-Mahfouz-Orthodontist.jpg" alt="Dr. Rabih Mahfouz"><img src="https://dubaiskyclinic.com/wp-content/uploads/2026/05/Dr.-Maximimilian-Riewer-German-dentist-dubai.jpg" alt="Dr. Maximilian Riewer"><img src="https://dubaiskyclinic.com/wp-content/uploads/2026/05/Dr.-Wael-Arabi-endodontist-palestine.jpg" alt="Dr. Wael Arabi"></div><span><b>14 dentists</b>across two clinics</span></div>
 </div>
-</div>
-</section>
+</div></section>
 
 <div class="dock"><div class="wrap"><div class="box">
 <div class="seg" role="tablist" aria-label="Choose clinic"><button role="tab" aria-selected="true" data-b="bj">BurJuman</button><button role="tab" aria-selected="false" data-b="bb">Business Bay</button></div>
@@ -256,7 +257,7 @@ var sb=document.querySelectorAll('.seg button'),BR={bj:['<strong>BurJuman:</stro
 sb.forEach(function(b){b.onclick=function(){sb.forEach(function(x){x.setAttribute('aria-selected',x===b)});$('bt').innerHTML=BR[b.dataset.b][0];$('bw').href=BR[b.dataset.b][1]}});
 /* live open status, Dubai time */
 var h=+new Date().toLocaleString('en-US',{timeZone:'Asia/Dubai',hour:'numeric',hour12:false})%24;
-if(h>=9&&h<20){$('open').textContent='Open now until 8:00 PM'}else{$('dot').className='dot off';$('open').textContent='Closed now. Opens every day at 9:00 AM'}
+if(h>=9&&h<20){$('open').textContent='Open now until 8 PM'}else{$('dot').className='dot off';$('open').textContent='Closed now, opens at 9:00 AM'}
 /* counters */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target,n=+el.dataset.n,s=el.dataset.s||'',t0=null;if(rm){el.textContent=n+s;return}
 function f(t){t0=t0||t;var p=Math.min((t-t0)/1200,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})});
@@ -268,7 +269,7 @@ function go(i){cur=i;qs.forEach(function(q,j){q.classList.toggle('on',j==i)});[]
 go(0);
 /* floor indicator: climbs 1 to 21 as you scroll */
 var fl=$('fl'),fi=$('fi'),fs=$('fs');
-function sc(){var m=document.documentElement.scrollHeight-innerHeight,p=m>0?Math.min(scrollY/m,1):0,n=1+Math.round(p*20);fl.textContent=n;fi.style.height=(p*100)+'%';fs.textContent=n==21?'Welcome':(n==1?'Ground':'Going up')}
+function sc(){var m=document.documentElement.scrollHeight-innerHeight,p=m>0?Math.min(scrollY/m,1):0,n=1+Math.round(p*20);fl.textContent=n;fi.style.width=(p*100)+'%';fs.textContent=n==21?'Welcome':(n==1?'Ground':'Going up')}
 addEventListener('scroll',sc,{passive:true});sc();
 })();
 </script>
