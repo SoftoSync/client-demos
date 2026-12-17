@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Dubai Sky Clinic by Trio Dental Center | Redesign demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14264f;--ink:#1c2540;--sky:#e8f1fa;--mist:#f6f9fc;--gold:#c9a45c;--gold-d:#9c7a35;--line:#d9e2ee;--w:1180px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:17px}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15}
+.demo{background:#0c1736;color:#cfd8ee;font-size:13px;text-align:center;padding:6px 12px}
+header{background:var(--navy);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;gap:20px;height:68px}
+.nav img{height:44px;width:auto}
+.nav nav{margin-left:auto;display:none;gap:26px}
+.nav nav a{color:#dfe7f7;text-decoration:none;font-size:15px}
+.nav nav a:hover{color:var(--gold)}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;background:var(--gold);color:#17203a;font-weight:600;text-decoration:none;font-size:15px;border:0;cursor:pointer;transition:background .2s}
+.btn:hover{background:#d8b672}
+.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:#fff}
+.nav .btn{margin-left:auto;padding:10px 18px;font-size:14px}
+@media(min-width:900px){.nav nav{display:flex}.nav .btn{margin-left:0}}
+/* hero */
+.hero{background:linear-gradient(180deg,#cfe3f5 0%,#eaf3fb 55%,#fff 100%);overflow:hidden}
+.hero .wrap{display:grid;gap:36px;padding-top:44px;padding-bottom:56px}
+.hero h1{font-size:clamp(38px,6vw,64px);color:var(--navy);max-width:11em}
+.hero p.lead{font-size:19px;max-width:30em;margin:18px 0 26px;color:#34405f}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{margin-top:26px;font-size:14.5px;color:#4a5675;display:grid;gap:4px}
+.photo{position:relative;border-radius:200px 200px 18px 18px;overflow:hidden;aspect-ratio:4/5;max-height:560px;background:#c9d9ea;box-shadow:0 30px 60px -30px rgba(20,38,79,.45)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.lift{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(12,23,54,.92);color:#fff;border-radius:14px;padding:10px 18px;display:flex;align-items:center;gap:14px;min-width:230px}
+.lift b{font-family:Marcellus,serif;font-weight:400;font-size:42px;line-height:1;color:var(--gold);min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.lift span{font-size:13px;line-height:1.35;color:#cfd8ee}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center;padding-top:64px;padding-bottom:72px}}
+/* strip */
+.strip{background:var(--navy);color:#e6ecf8}
+.strip .wrap{display:grid;grid-template-columns:1fr;gap:0}
+.strip div{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px}
+.strip div:last-child{border:0}
+.strip strong{display:block;color:var(--gold);font-weight:600}
+@media(min-width:800px){.strip .wrap{grid-template-columns:repeat(4,1fr)}.strip div{border-bottom:0;border-right:1px solid rgba(255,255,255,.12);padding:20px 22px}.strip div:first-child{padding-left:0}.strip div:last-child{border:0}}
+section{padding:72px 0}
+.sec-h{max-width:34em;margin-bottom:34px}
+.sec-h h2{font-size:clamp(30px,4vw,42px);color:var(--navy)}
+.sec-h p{margin-top:10px;color:#4a5675}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
+.svc a{display:flex;align-items:center;gap:14px;padding:18px 8px;border-bottom:1px solid var(--line);text-decoration:none;font-size:16px}
+.svc a:nth-child(odd){border-right:1px solid var(--line)}
+.svc img{width:44px;height:44px;object-fit:contain;flex:none}
+.svc a:hover{background:var(--mist);color:var(--navy)}
+@media(min-width:900px){.svc{grid-template-columns:repeat(3,1fr)}.svc a{padding:22px 18px;font-size:17px}.svc a:nth-child(odd){border-right:0}.svc a:not(:nth-child(3n)){border-right:1px solid var(--line)}}
+/* doctors */
+.docs-bg{background:var(--mist)}
+.tabs{display:flex;gap:8px;margin-bottom:26px}
+.tabs button{font:inherit;font-weight:500;padding:10px 20px;border-radius:999px;border:1.5px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+.dr{display:flex;gap:18px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x mandatory}
+.dr a{flex:0 0 150px;text-decoration:none;scroll-snap-align:start}
+.dr img{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:top;background:#d9e2ee;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--gold)}
+.dr h3{font-size:17px;margin-top:12px;color:var(--navy)}
+.dr p{font-size:14px;color:#566180}
+@media(min-width:700px){.dr a{flex-basis:170px}.dr img{width:170px;height:170px}}
+/* reviews */
+.rev{display:grid;gap:34px}
+.rev blockquote{border-left:3px solid var(--gold);padding-left:18px;font-size:17.5px}
+.rev cite{display:block;margin-top:10px;font-style:normal;font-size:14px;color:#566180}
+.score{font-family:Marcellus,serif;font-size:22px;color:var(--navy);margin-bottom:26px}
+.score small{font-family:Figtree;font-size:15px;color:#566180}
+@media(min-width:900px){.rev{grid-template-columns:repeat(3,1fr);gap:40px}}
+/* visit */
+.visit{background:var(--sky)}
+.loc{display:grid;gap:30px}
+.loc figure{margin-bottom:14px}
+.loc img{border-radius:12px;aspect-ratio:3/2;object-fit:cover;width:100%}
+.loc h3{font-size:24px;color:var(--navy);margin-bottom:6px}
+.loc p{margin-bottom:12px}
+.ins{margin-top:40px;padding:22px 24px;background:#fff;border-radius:12px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.ins img{height:46px;width:auto}
+@media(min-width:800px){.loc{grid-template-columns:1fr 1fr;gap:40px}}
+footer{background:#0c1736;color:#b9c4de;padding:40px 0 30px;font-size:14.5px}
+footer .wrap{display:grid;gap:22px}
+footer img.lg{height:46px;width:auto}
+footer .by{display:flex;align-items:center;gap:10px;color:#8f9cc0;font-size:13px}
+footer .by img{height:26px;width:auto;background:#fff;padding:3px 8px;border-radius:6px}
+footer a{color:#e6ecf8}
+@media(min-width:800px){footer .wrap{grid-template-columns:1fr auto;align-items:end}}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;background:#25a05a;color:#fff;border-radius:999px;padding:13px 20px;font-weight:600;text-decoration:none;box-shadow:0 10px 24px -8px rgba(0,0,0,.4);font-size:15px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Demo project prepared by Softosync</div>
+<header><div class="wrap nav">
+<a href="https://dubaiskyclinic.com/" aria-label="Dubai Sky Clinic home"><img src="https://dubaiskyclinic.com/wp-content/uploads/2020/05/Trio-DSC-logo-transparent-1-300x151.png" alt="Dubai Sky Clinic by Trio Dental Center logo"></a>
+<nav aria-label="Main"><a href="#services">Services</a><a href="#doctors">Our doctors</a><a href="#reviews">Patient reviews</a><a href="#visit">Visit us</a></nav>
+<a class="btn" href="https://wa.link/2zi3hg">Book an appointment</a>
+</div></header>
+
+<main>
+<section class="hero" style="padding:0"><div class="wrap">
+<div>
+<h1>Best Dental Clinic in BurJuman Dubai</h1>
+<p class="lead">Dubai Sky Clinic by Trio Dental Center. Over 20 years of dental care in Dubai, now on the 21st floor of BurJuman Business Tower, with the city outside your window.</p>
+<div class="cta"><a class="btn" href="https://wa.link/2zi3hg">Book on WhatsApp</a><a class="btn ghost" href="tel:+97143558808">Call 04 355 8808</a></div>
+<div class="facts"><span>Open Monday to Sunday, 9:00 AM to 8:00 PM</span><span>Free parking, connected to BurJuman Mall</span></div>
+</div>
+<div class="photo">
+<img src="https://dubaiskyclinic.com/wp-content/uploads/2025/04/DSCPHOTO-1024x683.jpg" alt="Modern reception of Dubai Sky Clinic with a curved white front desk and minimalist interior">
+<div class="lift" role="status" aria-live="polite"><b id="fl">21</b><span>Level 21<br>BurJuman Business Tower, Suite 2109</span></div>
+</div>
+</div></section>
+
+<div class="strip"><div class="wrap">
+<div><strong>Every day, 9 AM to 8 PM</strong>Monday to Sunday</div>
+<div><strong>Level 21, Suite 2109</strong>BurJuman Business Tower</div>
+<div><strong>MSH International insurance</strong>Now accepted</div>
+<div><strong>Pay with Tabby</strong>Listed on the clinic site</div>
+</div></div>
+
+<section id="services"><div class="wrap">
+<div class="sec-h"><h2>Our services</h2><p>From a routine cleaning to implants and braces, under one roof.</p></div>
+<div class="svc" id="svc"></div>
+<p style="margin-top:22px"><a class="btn ghost" href="https://dubaiskyclinic.com/services/">See all services</a></p>
+</div></section>
+
+<section id="doctors" class="docs-bg"><div class="wrap">
+<div class="sec-h"><h2>Certified dentists from around the world</h2><p>Specialists who work together to give each patient the best treatment outcome.</p></div>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-l="bj">BurJuman</button><button role="tab" aria-selected="false" data-l="bb">Business Bay</button></div>
+<div class="dr" id="dr"></div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+<div class="sec-h"><h2>What patients say</h2></div>
+<div class="score">Excellent <small>based on 461 Google reviews</small></div>
+<div class="rev">
+<blockquote>The professionalism and friendliness of the whole team is outstanding.<cite>Veronika Racicka, Google review</cite></blockquote>
+<blockquote>The staff were friendly from the moment I walked in, my dentist Dr. Sari Al Khoumassi was gentle and took time to explain everything. Clean office, on time, zero stress.<cite>Hanna Kavalevich, Google review</cite></blockquote>
+<blockquote>Clinic is also very welcoming and clean and appointments are always on time. Really easy to reach also as you can park in the mall.<cite>B Alexandra, Google review</cite></blockquote>
+</div>
+</div></section>
+
+<section id="visit" class="visit"><div class="wrap">
+<div class="sec-h"><h2>Two clinics in Dubai</h2></div>
+<div class="loc">
+<div><figure><img src="https://dubaiskyclinic.com/wp-content/uploads/2025/04/DSCPHOTO-1024x683.jpg" alt="Reception area of the BurJuman clinic with a curved white front desk"></figure>
+<h3>BurJuman</h3><p>2109, Level 21, BurJuman Business Tower, Al Mankhool Rd., Dubai, UAE. Connected to BurJuman Mall, free parking.</p>
+<div class="cta"><a class="btn" href="https://wa.link/cxeu53">Book BurJuman</a><a class="btn ghost" href="https://share.google/V9oUiSmTjjDsPFDS7">View map</a></div></div>
+<div><figure><img src="https://dubaiskyclinic.com/wp-content/uploads/2025/04/BUSINESS-BAY.jpeg" alt="Reception of Trio Dental Center in Business Bay with frosted glass treatment rooms and circular ceiling lights"></figure>
+<h3>Business Bay</h3><p>Trio Dental Center, Business Bay. Same team of specialists, same standard of care.</p>
+<div class="cta"><a class="btn" href="https://wa.link/b9lst8">Book Business Bay</a><a class="btn ghost" href="https://triodentalcenter.com/">Clinic website</a></div></div>
+</div>
+<div class="ins"><div><strong>Now accepting MSH International insurance.</strong><br>Bring your MSH card and the team will take care of the rest.</div><img src="https://dubaiskyclinic.com/wp-content/uploads/2020/05/tabby-badge-300x120.png" alt="Tabby, pay later badge"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div><img class="lg" src="https://dubaiskyclinic.com/wp-content/uploads/2020/05/Trio-DSC-logo-transparent-1-300x151.png" alt="Dubai Sky Clinic by Trio Dental Center logo"><p style="margin-top:12px">2109, Level 21, BurJuman Business Tower, Al Mankhool Rd., Dubai, UAE<br><a href="tel:+97143558808">04 355 8808</a> · Open every day, 9:00 AM to 8:00 PM</p></div>
+<div class="by">Redesign demo by <img src="https://softosync.github.io/client-demos/softosync_logo.png" alt="Softosync logo"></div>
+</div></footer>
+<a class="fab" href="https://wa.link/2zi3hg">WhatsApp us</a>
+
+<script>
+(function(){
+var I='https://dubaiskyclinic.com/wp-content/uploads/',S=I+'2025/02/';
+var svc=[['BRACES.png','Metal / Ceramic Braces','orthodontics/'],['ALIGNERS.png','Clear Aligners','clear-aligners/'],['TEETH-WHITENING.png','Teeth Whitening','teeth-whitening/'],['VENEERS.png','Veneers','veneers-in-dubai/'],['TMJ-treatment.png','TMJ Treatment','tmj-disorder/'],['CLEANING.png','Dental Cleaning','teeth-whitening/'],['RCT.png','Root Canal Treatment','endodontics/'],['PEDIATRIC-DENTISTRY.png','Pediatric Dentistry','https://triodentalcenter.com/pediatric-dentistry-dubai/'],['EXO.png','Wisdom Tooth Extraction','oral-surgery/'],['CROWN-AND-BRIDGES.png','Crowns and Bridges','cosmetic-dentistry/'],['GUM-TREATMENT.png','Gum Treatment','periodontics/'],['DENTAL-IMPLANTS.png','Dental Implants','implantology/']];
+document.getElementById('svc').innerHTML=svc.map(function(s){var u=s[2].indexOf('http')==0?s[2]:'https://dubaiskyclinic.com/'+s[2];return '<a href="'+u+'"><img src="'+S+s[0]+'" alt="'+s[1]+' icon" loading="lazy"><span>'+s[1]+'</span></a>'}).join('');
+var P=I+'2026/05/',D='https://dubaiskyclinic.com/',T='https://triodentalcenter.com/';
+var L={bj:[
+['Dr. Rabih Abi Nader','Oral Surgeon & Implantologist','DAN_Dr.-Rabi-Abi-Nader-oral-surgeon-implantologist.jpg',D+'dr-rabih-abi-nader-oral-surgeon-implantologist/'],
+['Dr. Rabih Mahfouz','Specialist Orthodontist','Dr.-Rabih-Mahfouz-Orthodontist.jpg',D+'dr-rabih-mahfouz/'],
+['Dr. Maximilian Riewer','General Dentist','Dr.-Maximimilian-Riewer-German-dentist-dubai.jpg',D+'dr-max-riewer-german-dentist/'],
+['Dr. Wael Arabi','Specialist Endodontist','Dr.-Wael-Arabi-endodontist-palestine.jpg',D+'dr-wael-arabi-endodontist-root-canal-specialist/'],
+['Dr. Vladimir Pijevcevic','General Dentist','Dr.-Vladimir-Pijevcevi-Serbian-dentist-burjuman.jpg',D+'dr-vladimir-pijevcevic-general-dentist/'],
+['Dr. Amal Fahmy','Dentist','Dr.-Amal-Fahmy-french-german-dentist.jpg',D+'dr-amal-fahmy-german-french-dentist/'],
+['Dr. Sari Al Khoumassi','General Dentist','Dr.Sari-Al-Khoumassi-periodontist-lebanese.jpg',D+'dr-sari-alkhoumassi-general-dentist/'],
+['Dr. Antoine Ghorayeb','Cosmetic and Restorative Dentist','Dr.-Antoine-Ghorayeb-Cosmetic-and-Restorative-Dentist.jpg',D+'dr-antoine-ghorayeb/'],
+['Dr. Till Brauckmann','General Dentist','Dr.-Till-Brauckmann-German-Dentist-Business-Bay.jpg',T+'dr-till-brauckmann-german-dentist-in-business-bay/']],
+bb:[
+['Dr. Rabih Abi Nader','Oral Surgeon & Implantologist','DAN_Dr.-Rabi-Abi-Nader-oral-surgeon-implantologist.jpg',D+'dr-rabih-abi-nader-oral-surgeon-implantologist/'],
+['Dr. Edgard Irany','Specialist Orthodontist','Dr.-Edgard-Irany-specialist-orthodontist.jpg',T+'dr-edgard-irany-orthodontist-in-dubai/'],
+['Dr. Ahmad Arabi','Specialist Prosthodontist','Dr.-Ahmad-Arabi-prosthodontist-tmj-specialist.jpg',T+'dr-ahmad-arabi-prosthodontist/'],
+['Dr. Wael Arabi','Specialist Endodontist','Dr.-Wael-Arabi-endodontist-palestine.jpg',T+'dr-wael-arabi-endodontist/'],
+['Dr. Sari Al Khoumassi','General Dentist','Dr.Sari-Al-Khoumassi-periodontist-lebanese.jpg',T+'dr-sari-al-khoumassi-general-dentist/'],
+['Dr. Leila Aghababa','Consultant Pediatric Dentist','Dr.-Leila-Aghababa-Pedodontist.jpg',T+'dr-leila-aghababa-pediatric-dentist/'],
+['Dr. Camilo Restrepo','General Dentist','Dr.-Camilo-Restrepo-spanish-dentist-business-bay.jpg',T+'dr-camilo-restrepo-latin-dentist/'],
+['Dr. Marc Rizkallah','General Dentist','Dr.-Marc-Rizkallah-lebanese-cosmetic-dentist.jpg',T+'dr-marc-rizkallah-general-and-cosmetic-dentist/'],
+['Dr. Till Brauckmann','General Dentist','Dr.-Till-Brauckmann-German-Dentist-Business-Bay.jpg',T+'dr-till-brauckmann-german-dentist-in-business-bay/']]};
+var dr=document.getElementById('dr'),tb=document.querySelectorAll('.tabs button');
+function show(k){dr.innerHTML=L[k].map(function(d){return '<a href="'+d[3]+'"><img src="'+P+d[2]+'" alt="'+d[0]+', '+d[1]+'" loading="lazy"><h3>'+d[0]+'</h3><p>'+d[1]+'</p></a>'}).join('')}
+tb.forEach(function(b){b.onclick=function(){tb.forEach(function(x){x.setAttribute('aria-selected',x===b)});show(b.dataset.l)}});
+show('bj');
+var f=document.getElementById('fl');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var n=1;f.textContent=1;var t=setInterval(function(){n++;f.textContent=n;if(n>=21)clearInterval(t)},85)}
+})();
+</script>
+</body>
+</html>
