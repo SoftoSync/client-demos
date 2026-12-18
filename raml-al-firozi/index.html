@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Raml Al Firozi Building Material Trading LLC: sand, aggregates, blocks, cement and more, delivered by our own fleet across the UAE. Demo redesign by Softosync.">
+<title>Raml Al Firozi Building Material Trading LLC | Demo redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#12264d;--orange:#e2461c;--sand:#efe6d2;--paper:#f6f3ec;--ink:#17171a;--mute:#555b66;--r:6px;--hd:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--bd:"Source Sans 3",Segoe UI,Arial,sans-serif}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:17px/1.6 var(--bd);color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+h1,h2,h3{font-family:var(--hd);line-height:1.05;letter-spacing:.01em}
+h1{font-size:clamp(2.5rem,9vw,5rem);color:#fff}h2{font-size:clamp(2rem,6vw,3rem);color:var(--navy)}h3{font-size:1.4rem}
+.wrap{width:min(1180px,100% - 2rem);margin-inline:auto}
+.demo{background:var(--ink);color:#fff;font-size:.8rem;text-align:center;padding:.35rem 1rem}
+header{background:#fff;position:sticky;top:0;z-index:20;border-bottom:3px solid var(--orange)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+.bar img{height:44px;width:auto}
+nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;padding:1rem;border-bottom:3px solid var(--orange)}
+nav.open{display:block}nav a{display:block;padding:.6rem 0;text-decoration:none;font-weight:600;color:var(--navy)}
+.burger{background:none;border:2px solid var(--navy);border-radius:var(--r);padding:.4rem .7rem;font:600 .95rem var(--bd);color:var(--navy)}
+.btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:600;padding:.8rem 1.3rem;border-radius:var(--r);border:2px solid var(--orange);cursor:pointer;font-size:1rem;font-family:var(--bd)}
+.btn.alt{background:transparent;border-color:#fff}.btn.navy{background:var(--navy);border-color:var(--navy)}
+.hero{background:var(--navy);color:#fff;padding:2.5rem 0 3rem;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 2px,transparent 2px 22px)}
+.hero .wrap{position:relative;display:grid;gap:2rem}
+.hero p.lead{font-size:1.15rem;max-width:34rem;margin:1rem 0 1.5rem;color:#dbe2f2}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.mosaic figure{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1/1;background:#26407a}
+.mosaic figure:nth-child(2){transform:translateY(1.2rem)}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic figcaption{position:absolute;left:0;bottom:0;background:var(--orange);font:700 1.05rem var(--hd);padding:.15rem .7rem}
+.stats{background:var(--sand);border-bottom:1px solid #d8ccb1}
+.stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding:1.2rem 0;text-align:center}
+.stats b{display:block;font:700 clamp(1.8rem,7vw,2.8rem) var(--hd);color:var(--navy)}.stats span{font-size:.85rem;color:var(--mute)}
+section{padding:3.5rem 0}.sub{color:var(--mute);max-width:40rem;margin:.6rem 0 1.8rem}
+.about{display:grid;gap:1.5rem}.about p+p{margin-top:.8rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;text-decoration:none;box-shadow:0 1px 0 #d9d3c4;display:flex;flex-direction:column}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%;background:var(--sand)}
+.card span{padding:.7rem .8rem;font:700 1.15rem var(--hd);color:var(--navy);border-top:3px solid var(--orange)}
+.card:hover span{background:var(--navy);color:#fff}
+.load{background:var(--sand)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.chip{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:99px;padding:.45rem 1rem;font:600 .95rem var(--bd);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff}
+.ticket{background:#fff;border-radius:var(--r);padding:1.2rem;border-left:8px solid var(--orange);display:grid;gap:.8rem}
+.ticket p{min-height:3.2em}.ticket .cta{gap:.6rem}
+.fleet{background:var(--ink);color:#fff}.fleet h2{color:#fff}.fleet .sub{color:#c9ccd3}
+.fleet ul{list-style:none;padding:0;display:grid;gap:.6rem;margin-bottom:1.5rem}
+.fleet li{padding-left:1.6rem;position:relative}.fleet li:before{content:"";position:absolute;left:0;top:.55em;width:.8rem;height:.8rem;background:var(--orange)}
+.road{position:relative;height:84px;margin-top:1.5rem;border-bottom:6px dashed #555;overflow:hidden}
+.truck{position:absolute;bottom:6px;left:-140px;width:130px;animation:drive 9s linear infinite}
+@keyframes drive{to{transform:translateX(calc(100vw + 160px))}}
+.areas{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.areas span{border:1px solid #666;padding:.25rem .8rem;border-radius:99px;font-size:.9rem}
+.live{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;margin-bottom:1rem}
+.live i{width:.7rem;height:.7rem;border-radius:50%;background:#3ddc84;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.contact{display:grid;gap:1rem}
+.box{background:#fff;padding:1.2rem;border-radius:var(--r);border-top:4px solid var(--navy)}
+.box h3{color:var(--navy);margin-bottom:.4rem}.box a{display:block;text-decoration:none;font-weight:600;padding:.15rem 0}
+footer{background:var(--navy);color:#cfd7ea;padding:2rem 0;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+footer img{height:34px;background:#fff;padding:3px 6px;border-radius:4px}
+@media(min-width:768px){
+.burger{display:none}nav{display:flex;position:static;padding:0;border:0;gap:1.2rem;background:none}nav a{padding:0;font-size:.95rem}
+.hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}.about{grid-template-columns:1fr 1fr;align-items:center}
+.grid{grid-template-columns:repeat(3,1fr)}.contact{grid-template-columns:1fr 1fr}.ticket{grid-template-columns:1fr auto;align-items:center}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(5,1fr)}.contact{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){.truck{animation:none;left:20px}.live i{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Demo project prepared by Softosync</div>
+<header><div class="wrap bar">
+<a href="https://ramlalfirozi.com/"><img src="https://ramlalfirozi.com/wp-content/uploads/2023/11/raml-final-logo.png" alt="Raml Al Firozi Building Material Trading logo"></a>
+<button class="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main">
+<a href="https://ramlalfirozi.com/about-us/">About</a><a href="#products">Products</a><a href="#fleet">Delivery</a><a href="https://ramlalfirozi.com/our-gallery/">Gallery</a><a href="https://ramlalfirozi.com/costumer-review/">Customer reviews</a><a href="#contact">Contact</a>
+</nav>
+<a class="btn" href="tel:+97143964241" style="white-space:nowrap">Call us</a>
+</div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div>
+<h1>Building materials at your site, any hour, anywhere in the UAE.</h1>
+<p class="lead">Sand, aggregates, blocks, cement and more from Al Quoz, Dubai. Delivered by our own trucks and loaded by our own forklifts and JCBs.</p>
+<div class="cta"><a class="btn" href="tel:+97143964241">Call +971 4 396 4241</a><a class="btn alt" href="#load">Build your load</a></div>
+</div>
+<div class="mosaic">
+<figure><img src="https://ramlalfirozi.com/wp-content/uploads/2026/08/blcksnd.jpeg" alt="Pile of building sand loaded by an excavator"><figcaption>Sand</figcaption></figure>
+<figure><img src="https://ramlalfirozi.com/wp-content/uploads/2026/08/aggreagates.jpeg" alt="Hand holding crushed stone aggregates"><figcaption>Aggregates</figcaption></figure>
+<figure><img src="https://ramlalfirozi.com/wp-content/uploads/2026/08/BLOCKS.jpeg" alt="Stacked concrete hollow blocks"><figcaption>Blocks</figcaption></figure>
+<figure><img src="https://ramlalfirozi.com/wp-content/uploads/2026/08/interlock.jpeg" alt="Red and grey interlock paving"><figcaption>Interlock</figcaption></figure>
+</div></div></div>
+<div class="stats"><div class="wrap"><div><b>100%</b><span>Client satisfaction</span></div><div><b>10+</b><span>Years of experience</span></div><div><b>73000+</b><span>Clients served per year</span></div></div></div>
+
+<section><div class="wrap about"><div>
+<h2>Supplying Dubai's construction sites since 2015</h2></div><div>
+<p>Raml Al Firozi Building Material Trading LLC started to meet growing demand for high-quality, sustainable construction materials in the Dubai market.</p>
+<p>Our core supply covers sand, crushed aggregates, road base and sub-base, blocks, bricks, cement, interlock, kerbstones, stone, glue and transportation.</p>
+<p style="margin-top:1rem"><a class="btn navy" href="https://ramlalfirozi.com/about-us/">Read more about us</a></p></div></div></section>
+
+<section id="products" style="padding-top:0"><div class="wrap">
+<h2>Our products range</h2><p class="sub">Choose a category to see the products. Call for the best price.</p>
+<div class="grid" id="grid"></div>
+<p style="margin-top:1.2rem"><a class="btn navy" href="https://ramlalfirozi.com/products/">View all products</a></p>
+</div></section>
+
+<section class="load" id="load"><div class="wrap">
+<h2>Build your load</h2><p class="sub">Tap the materials you need. We will email your list to our team, and our managers help you choose and confirm delivery details.</p>
+<div class="chips" id="chips" role="group" aria-label="Materials"></div>
+<div class="ticket"><p id="sum">No materials selected yet.</p>
+<div class="cta"><a class="btn" id="mail" href="mailto:info@ramlalfirozi.com">Email our team</a><a class="btn navy" href="tel:+971522340100">Call +971 52 234 0100</a></div></div>
+</div></section>
+
+<section class="fleet" id="fleet"><div class="wrap">
+<div class="live"><i></i> 24/7 availability, order any time</div>
+<h2>Our own fleet delivers to your site</h2>
+<p class="sub">No pickup required and no dependency on a third party. Every load is handled by our own trucks and our own team.</p>
+<ul><li>Heavy trucks with universal, side, rear and double-sided unloading</li><li>Our own forklifts and JCBs to speed up loading at the yard</li><li>Delivery across Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah</li></ul>
+<a class="btn" href="https://ramlalfirozi.com/transportation/">See the delivery fleet</a>
+<div class="areas"><span>Dubai</span><span>Sharjah</span><span>Ajman</span><span>Umm Al Quwain</span><span>Ras Al Khaimah</span><span>Fujairah</span></div>
+<div class="road" aria-hidden="true"><svg class="truck" viewBox="0 0 130 60"><rect x="2" y="14" width="78" height="30" fill="#e2461c"/><rect x="82" y="22" width="40" height="22" fill="#fff"/><rect x="104" y="26" width="14" height="10" fill="#12264d"/><rect x="0" y="44" width="124" height="5" fill="#888"/><circle cx="22" cy="52" r="7" fill="#222"/><circle cx="40" cy="52" r="7" fill="#222"/><circle cx="64" cy="52" r="7" fill="#222"/><circle cx="108" cy="52" r="7" fill="#222"/></svg></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<h2>Contact us</h2><p class="sub">Call for the best price. Our managers confirm materials and delivery for your site.</p>
+<div class="contact">
+<div class="box"><h3>Address</h3><p>Al Quoz Industrial Area-4<br>P.O. Box: 390308, Dubai, UAE</p><a href="https://www.google.com/maps?q=25.11935,55.22460">Open in Maps</a></div>
+<div class="box"><h3>Phone</h3><a href="tel:+97143964241">+971 4 396 4241</a><a href="tel:+971509620078">+971 50 962 0078</a></div>
+<div class="box"><h3>Mobile</h3><a href="tel:+971522340100">+971 52 234 0100</a><a href="tel:+971522340010">+971 52 234 0010</a></div>
+<div class="box"><h3>Email</h3><a href="mailto:info@ramlalfirozi.com">info@ramlalfirozi.com</a><a href="mailto:ramlalfirozi.bldgmats@gmail.com">ramlalfirozi.bldgmats@gmail.com</a></div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><span>&copy; 2026 Raml Al Firozi Building Material Trading LLC. All rights reserved.</span>
+<span style="display:flex;align-items:center;gap:.6rem">Demo by Softosync <img src="https://softosync.github.io/client-demos/softosync_logo.png" alt="Softosync logo"></span></div></footer>
+<script>
+var U="https://ramlalfirozi.com/wp-content/uploads/2026/08/",C="https://ramlalfirozi.com/product-category/";
+var P=[["Sand","blcksnd.jpeg","sand","Building sand"],["Aggregates","aggreagates.jpeg","aggregates","Crushed aggregates"],["Road base","roadbase.jpeg","road-base","Road base stone"],["Tile glue","IMG_0495.png","tiled-glue","Tile adhesive bags"],["Blocks","BLOCKS.jpeg","blocks","Concrete hollow blocks"],["AAC blocks","WhatsApp-Image-2026-08-19-at-3.22.26-PM.jpeg","aac-blocks","AAC block"],["Interlock / pavers","interlock.jpeg","interlock-pavers","Interlock paving"],["Cement","sharjah-cmnt.jpeg","cement","Cement bag"],["Gypsum powder","../2020/12/Gypsum.jpg","gypsum-powder","Pile of gypsum powder"],["Catalog QR","CATLG-QR.jpeg","catalog-qr","QR code for the full catalog"]];
+var g=document.getElementById("grid"),c=document.getElementById("chips"),sel=[];
+P.forEach(function(p,i){
+ g.insertAdjacentHTML("beforeend",'<a class="card" href="'+C+p[2]+'/"><img loading="lazy" src="'+U+p[1]+'" alt="'+p[3]+'"><span>'+p[0]+'</span></a>');
+ var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=p[0];b.setAttribute("aria-pressed","false");
+ b.onclick=function(){var k=sel.indexOf(p[0]);k<0?sel.push(p[0]):sel.splice(k,1);b.setAttribute("aria-pressed",k<0);upd()};c.appendChild(b)});
+function upd(){var s=document.getElementById("sum"),m=document.getElementById("mail");
+ if(!sel.length){s.textContent="No materials selected yet.";m.href="mailto:info@ramlalfirozi.com";return}
+ s.textContent="Your load: "+sel.join(", ")+".";
+ m.href="mailto:info@ramlalfirozi.com?subject="+encodeURIComponent("Price and delivery request")+"&body="+encodeURIComponent("Hello Raml Al Firozi team,\n\nI would like a price and delivery for: "+sel.join(", ")+".\nDelivery site location:\nQuantity:\n\nThank you.")}
+var bg=document.querySelector(".burger"),nv=document.getElementById("nav");
+bg.onclick=function(){var o=nv.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
+nv.onclick=function(){nv.classList.remove("open")};
+</script>
+</body>
+</html>
