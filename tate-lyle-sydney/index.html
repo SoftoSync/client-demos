@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Tate &amp; Lyle® Sydney | Gentlemen's barbershop on Macquarie Street (demo)</title>
+<meta name="description" content="Demo redesign of the Tate & Lyle® Sydney website by Softosync.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FBF9F4;--chalk:#F2EEE3;--ink:#1A2A1B;--green:#254123;--mute:#667064;--rule:#DAD5C6;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}img{display:block;max-width:100%}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.bar{background:var(--green);color:#F1EAD6;text-align:center;font-size:12px;letter-spacing:.08em;padding:7px 12px}
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:28px;padding:12px var(--pad)}
+header img{height:46px;width:auto}
+nav{display:flex;gap:26px;margin-left:auto;font-size:15px}nav a{text-decoration:none;color:var(--mute);transition:color .2s}nav a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 26px;border-radius:99px;background:var(--green);color:#F8F4E8;font-weight:500;font-size:15px;text-decoration:none;border:1.5px solid var(--green);transition:background .25s,color .25s;cursor:pointer}
+.pill:hover{background:transparent;color:var(--green)}.pill.ghost{background:transparent;color:var(--green)}.pill.ghost:hover{background:var(--green);color:#F8F4E8}
+section{padding:clamp(72px,10vw,150px) var(--pad)}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:22px;display:flex;gap:10px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#9AA39A}.dot.on{background:#2E9B4F;box-shadow:0 0 0 0 rgba(46,155,79,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(46,155,79,0)}100%{box-shadow:0 0 0 0 rgba(46,155,79,0)}}
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,80px);align-items:center;min-height:calc(100vh - 100px);padding-top:clamp(40px,6vw,90px)}
+h1{font-size:clamp(64px,11.5vw,176px);line-height:.88;letter-spacing:-.025em}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}h1 .ln>span{display:inline-block;transform:translateY(110%);animation:rise 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+h1 .ln:nth-child(2)>span{animation-delay:.14s}
+@keyframes rise{to{transform:none}}
+h1 em{font-style:italic;color:var(--green);position:relative}
+h1 em svg{position:absolute;left:0;bottom:-.04em;width:100%;height:.2em;overflow:visible}
+h1 em path{stroke:var(--green);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.2s .9s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.lede{max-width:34em;margin:30px 0 34px;color:#3E4B3F;font-size:19px;opacity:0;animation:fade .9s .8s forwards}
+.cta{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fade .9s 1s forwards}
+@keyframes fade{to{opacity:1}}
+.visual{position:relative;justify-self:center;width:min(100%,460px)}
+.card{aspect-ratio:4/5;background:var(--green);border-radius:6px;display:grid;place-items:center;transform:rotate(2.5deg);transition:transform .6s cubic-bezier(.2,.8,.2,1);overflow:hidden;opacity:0;animation:fade 1.2s .3s forwards}
+.card img{width:82%;height:auto}.visual:hover .card{transform:rotate(0)}
+.stamp{position:absolute;left:-14%;bottom:-6%;width:34%;max-width:150px;background:var(--paper);border-radius:50%;padding:6px;animation:spin 22s linear infinite}
+.stamp text{font:600 11.5px Inter;letter-spacing:.22em;fill:var(--green)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.faces{display:flex;margin-top:30px}.faces img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid var(--paper);margin-left:-12px;background:var(--chalk)}.faces img:first-child{margin-left:0}
+.faces span{align-self:center;margin-left:14px;font-size:14px;color:var(--mute)}
+/* marquee */
+.marq{border-block:1px solid var(--rule);overflow:hidden;white-space:nowrap;padding:18px 0;background:var(--chalk)}
+.marq div{display:inline-block;animation:mq 38s linear infinite;font-size:clamp(28px,4vw,52px)}.marq i{color:var(--green);margin:0 .5em}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,6vw,100px)}
+h2{font-size:clamp(44px,6.4vw,96px);line-height:.95;letter-spacing:-.02em}h2 em{color:var(--green)}
+.about p{color:#3E4B3F;margin-bottom:1.2em;max-width:36em}
+.stats{display:flex;gap:44px;margin-top:36px;padding-top:28px;border-top:1px solid var(--rule)}.stats b{display:block;font:400 clamp(44px,5vw,72px)/1 "Instrument Serif",serif;color:var(--green)}.stats span{font-size:13px;color:var(--mute)}
+/* services */
+.svc{background:var(--chalk)}
+.svc-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:44px}
+.tabs{display:flex;gap:6px;background:var(--paper);padding:5px;border-radius:99px;border:1px solid var(--rule)}
+.tabs button{font:500 14px Inter;border:0;background:none;padding:10px 24px;border-radius:99px;cursor:pointer;color:var(--mute);transition:.25s}.tabs button.on{background:var(--green);color:#F8F4E8}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:24px;align-items:center;padding:26px 22px;border-top:1px solid var(--rule);transition:background .35s,color .35s,padding .35s;opacity:0;transform:translateY(24px);animation:up .7s forwards}
+.row:last-child{border-bottom:1px solid var(--rule)}
+@keyframes up{to{opacity:1;transform:none}}
+.row:hover{background:var(--green);color:#F8F4E8;padding-inline:34px}
+.row h3{font:400 clamp(28px,3.4vw,44px)/1.05 "Instrument Serif",serif}
+.row p{font-size:15px;color:var(--mute);max-width:44em;margin-top:6px;transition:color .35s}.row:hover p{color:#CFD8CB}
+.meta{text-align:right;white-space:nowrap}.meta b{font:400 30px "Instrument Serif",serif;display:block}.meta span{font-size:13px;color:var(--mute)}.row:hover .meta span{color:#CFD8CB}
+.row .pill{background:transparent;color:inherit;border-color:currentColor;height:40px;padding:0 20px;font-size:13px}.row:hover .pill{background:#F8F4E8;color:var(--green);border-color:#F8F4E8}
+.gift{margin-top:44px;border:1.5px solid var(--green);border-radius:6px;padding:28px 32px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:var(--paper)}
+.gift h3{font:400 clamp(28px,3vw,40px) "Instrument Serif",serif}.gift p{color:var(--mute);font-size:15px;max-width:40em}
+/* team */
+.team-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:44px;gap:20px}
+.arrows{display:flex;gap:10px}.arrows button{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--green);background:none;color:var(--green);font-size:20px;cursor:pointer;transition:.25s}.arrows button:hover{background:var(--green);color:#fff}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--pad) 26px;margin:0 calc(-1*var(--pad));scrollbar-width:none;cursor:grab}.track::-webkit-scrollbar{display:none}
+.m{flex:0 0 min(78vw,320px);scroll-snap-align:start;transition:transform .4s}.m:hover{transform:translateY(-8px)}
+.ph{aspect-ratio:1;border-radius:6px;background:var(--chalk);overflow:hidden;display:grid;place-items:center;margin-bottom:18px}
+.ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .5s,transform .8s}.m:hover .ph img{filter:none;transform:scale(1.05)}
+.ph b{font:400 90px "Instrument Serif",serif;color:var(--green)}
+.m h3{font:400 32px "Instrument Serif",serif}.m small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin:2px 0 8px}.m p{font-size:15px;color:var(--mute);margin-bottom:16px;min-height:5.2em}
+.m a.l{font-size:14px;font-weight:500;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+/* visit */
+.visit{background:var(--chalk);display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px)}
+.hrs div{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--rule)}.hrs div.today{color:var(--green);font-weight:600}
+address{font-style:normal;margin:26px 0;font-size:20px}
+.soc{display:flex;gap:22px;margin-top:26px;font-size:15px}
+footer{padding:36px var(--pad);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--mute)}footer img{height:30px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){nav{display:none}header .pill{margin-left:auto}.hero,.about,.visit{grid-template-columns:1fr}.hero{min-height:0}.visual{width:min(78%,360px)}.row{grid-template-columns:1fr auto}.row .pill{grid-column:1/-1;justify-self:start}.stats{gap:26px}}
+@media(max-width:420px){body{font-size:16px}.meta b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">Demo project prepared by Softosync, not the official Tate &amp; Lyle® website</div>
+<header>
+<a href="#top"><img src="https://app.gettimely.com/azure/timely-images/006386a8-ba23-4600-a216-6f2dc214fac7.jpg" alt="Tate &amp; Lyle Sydney logo, cream lettering on dark green" style="height:46px"></a>
+<nav><a href="#about">About</a><a href="#services">Services</a><a href="#team">Barbers</a><a href="#visit">Location &amp; hours</a></nav>
+<a class="pill" href="https://bookings.gettimely.com/tatelylesyd/bb/book">Book now</a>
+</header>
+
+<main id="top">
+<section class="hero">
+<div>
+<div class="eyebrow"><span class="dot" id="dot"></span><span id="status">Macquarie Street, Sydney</span></div>
+<h1 class="serif"><span class="ln"><span>Cockney</span></span><span class="ln"><span>for <em>style.<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14C60 4 140 3 297 10"/></svg></em></span></span></h1>
+<p class="lede">A West End barbershop, now in Sydney: a comfortable sanctuary for the esteemed gentleman, from a sleek classic haircut to a Floris® luxury shave.</p>
+<div class="cta"><a class="pill" href="https://bookings.gettimely.com/tatelylesyd/bb/book">Book now</a><a class="pill ghost" href="#services">See services &amp; prices</a></div>
+<div class="faces" id="faces"><span>Six barbers, one chair for you</span></div>
+</div>
+<div class="visual">
+<div class="card" id="card"><img src="https://app.gettimely.com/azure/timely-images/4e9dbe2e-1844-4d81-bff8-f20940d95b85.jpg" alt="Tate &amp; Lyle Sydney wordmark in cream on a dark green panel" width="600" height="600"></div>
+<svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="c" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#c">TATE &amp; LYLE · STYLE · TATE &amp; LYLE · STYLE ·</textPath></text></svg>
+</div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="serif" id="mq"></div></div>
+
+<section class="about" id="about">
+<div class="rv"><div class="eyebrow">About</div><h2 class="serif">Mavericks and <em>conservatives</em> alike.</h2></div>
+<div class="rv">
+<p>London's West End has historically borne both mavericks and conservatives, so whether it's off-the-wall creativity or a sleek classic haircut that you desire, we excel at both.</p>
+<p>Tate and Lyle® is cockney rhyming slang for "style", a word that epitomises our ethos: enduring and timeless, but also a unique form of personal expression. Our brand name comes from the secret language of London's backstreet traders.</p>
+<p>Our service ethos emanates from the rich history of the West End's high-class barbershops, and our founder cut his teeth in the London shops that shaped it.</p>
+<div class="stats"><div><b>10+</b><span>years of experience in the UK, the Nordic regions and Sydney</span></div><div><b>6</b><span>barbers on the team</span></div></div>
+</div>
+</section>
+
+<section class="svc" id="services">
+<div class="svc-head rv"><div><div class="eyebrow">Services &amp; prices</div><h2 class="serif">Hair, <em>shaves</em> &amp; facials.</h2></div>
+<div class="tabs" id="tabs"><button class="on" data-t="Hair">Hair</button><button data-t="Facial">Facial</button></div></div>
+<div id="rows"></div>
+<div class="gift rv"><div><div class="eyebrow" style="margin-bottom:8px">Gift voucher</div><h3>Christmas Luxury Shave with Haircut</h3><p>A tailored haircut and the signature Floris of London luxury shave, with scented hot towels and a premium spirit included.</p></div><div style="display:flex;gap:18px;align-items:center"><span class="serif" style="font-size:44px">$215</span><a class="pill" href="https://tatelylesyd.gettimely.com/#gift-vouchers">Buy voucher</a></div></div>
+</section>
+
+<section id="team">
+<div class="team-head rv"><div><div class="eyebrow">The barbers</div><h2 class="serif">Meet the <em>team.</em></h2></div><div class="arrows"><button id="pv" aria-label="Previous">&larr;</button><button id="nx" aria-label="Next">&rarr;</button></div></div>
+<div class="track" id="track"></div>
+</section>
+
+<section class="visit" id="visit">
+<div class="rv"><div class="eyebrow">Location &amp; hours</div><h2 class="serif">Come <em>in.</em></h2>
+<address>Shop 1, Macquarie House<br>167 Macquarie Street, Sydney NSW 2000<br><a href="tel:+61280542635">02 8054 2635</a></address>
+<div class="cta" style="opacity:1;animation:none"><a class="pill" href="https://bookings.gettimely.com/tatelylesyd/bb/book">Book now</a><a class="pill ghost" href="https://www.google.com/maps/search/?api=1&query=Tate+%26+Lyle+167+Macquarie+Street+Sydney">Open in Maps</a></div>
+<div class="soc"><a href="https://www.instagram.com/tateandlylesyd">Instagram</a><a href="https://www.facebook.com/tateandlyle">Facebook</a></div></div>
+<div class="hrs rv" id="hrs"></div>
+</section>
+</main>
+<footer><span>Demo design by Softosync. Content and photos belong to Tate &amp; Lyle®.</span><img src="https://softosync.github.io/client-demos/softosync_logo.png" alt="Softosync logo"></footer>
+
+<script>
+var B="https://bookings.gettimely.com/tatelylesyd/bb/book",P="https://app.gettimely.com/azure/timely-images/";
+var S=[["Hair","Wash, cut & style","40 mins","$82 – $95","A thorough consultation, then hair wash, massage, cut and styling. Add \"Quiet\" in the booking notes for an undisturbed appointment."],
+["Hair","Buzz all over & rinse","20 mins","$43 – $49","No scissors. Pick a number (0-4) for a uniform buzz cut all over."],
+["Hair","Long hair or restyle","1 hour","$120 – $145","For shoulder-length hair, or when you want guidance and inspiration. More time with your barber."],
+["Facial","Floris® luxury shave","1 hour","$105 – $120","Facial mapping, exfoliation, two hot towels and two passes with the open blade, finished with massage, cold towel and cologne."],
+["Facial","Beard style & cleanse","30 mins","$59 – $65","Trimmed and styled with scissors and clippers, finished with Anthony cleanser, hot towel, razored cheeks and moisturiser."],
+["Facial","Beard trim","20 mins","$44 – $49","A quick trim for short beards and stubble. Select a grade (0-2)."],
+["Facial","Express shave","30 mins","$62 – $67","One hot towel, one pass with the open blade, moisturiser, cold towel and cologne."],
+["Facial","Men's skin facial","30 mins","$70 – $82","Gel cleanser, moisturiser, hot towels, scalp and facial massage, eye cream and toning mist."]];
+var T=[["Cain Ochmann","","9967b090-5724-4a00-ace1-7cc6f96831fb","611424","Top-tier barbering with effortless chat. A sharp fade or a classic scissor cut, from South London's finest."],
+["Josh Murray","","b180845d-783a-48dc-ad85-53c15649dc4b","472710","Dubliner from award-winning Canadian barbershop Glassbox. Traditional barbering with a flair for trend-driven cuts."],
+["Sam Hitching","","dde4566b-56c2-45a9-b3d5-150ee5bc5061","465938","Straight out of Kent. Technical precision and classic values, with a feel for shape, texture and finish."],
+["Ryan Baines","","0ebe1ba8-c331-48f0-944a-07dfd02e1051","532994","Experienced Essex barber with a stellar reputation for exceptional grooming."],
+["Amy Drewes","","7608e6b6-28bb-4ac3-98d5-ddcb301f794d","510556","Aussie native with an international background, trained overseas. Classic or modern cut."],
+["Jacob Martin","Owner","939554b0-8db6-4509-ac3b-061d0ef71ce0","283384","Learnt his craft in the West End of London, in some of the city's finest establishments."],
+["Sam Sanderson","Senior Barber","","678139",""]];
+function img(id,w){return P+id+".jpg?width="+w+"&height="+w+"&quality=100&mode=crop"}
+var $=function(i){return document.getElementById(i)};
+/* services */
+function rows(t){$("rows").innerHTML=S.filter(function(s){return s[0]==t}).map(function(s,i){return '<div class="row" style="animation-delay:'+i*.07+'s"><div><h3>'+s[1]+'</h3><p>'+s[4]+'</p></div><div class="meta"><b>'+s[3]+'</b><span>'+s[2]+'</span></div><a class="pill" href="'+B+'">Book</a></div>'}).join("")}
+rows("Hair");
+$("tabs").onclick=function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(this.children,function(x){x.classList.toggle("on",x===b)});rows(b.dataset.t)};
+/* team */
+$("track").innerHTML=T.map(function(m){return '<article class="m"><div class="ph">'+(m[2]?'<img loading="lazy" src="'+img(m[2],600)+'" onerror="this.onerror=null;this.src=\''+img(m[2],180)+'\'" alt="Portrait of barber '+m[0]+'">':'<b>'+m[0].split(" ").map(function(w){return w[0]}).join("")+'</b>')+'</div><h3>'+m[0]+'</h3><small>'+(m[1]||"Barber")+'</small><p>'+m[4]+'</p><a class="l" href="'+B+'?staff='+m[3]+'">Book with '+m[0].split(" ")[0]+'</a></article>'}).join("");
+$("faces").insertAdjacentHTML("afterbegin",T.filter(function(m){return m[2]}).map(function(m){return '<img src="'+img(m[2],180)+'" alt="'+m[0]+'">'}).join(""));
+$("pv").onclick=function(){$("track").scrollBy({left:-340,behavior:"smooth"})};$("nx").onclick=function(){$("track").scrollBy({left:340,behavior:"smooth"})};
+var tr=$("track"),dn=0,sx=0,sl=0;tr.onmousedown=function(e){dn=1;sx=e.pageX;sl=tr.scrollLeft;tr.style.scrollSnapType="none"};
+addEventListener("mouseup",function(){dn=0;tr.style.scrollSnapType=""});addEventListener("mousemove",function(e){if(dn)tr.scrollLeft=sl-(e.pageX-sx)});
+/* marquee */
+var w='Cockney for style<i>✦</i>Gentlemen\'s barbershop<i>✦</i>Floris® luxury shave<i>✦</i>Macquarie Street, Sydney<i>✦</i>';$("mq").innerHTML=w+w+w+w;
+/* live hours, Sydney time */
+var H={Monday:[10,18],Tuesday:[10,18],Wednesday:[10,19],Thursday:[10,19],Friday:[8,17],Saturday:[8,15]},D=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function f(h){return (h>12?h-12:h)+":00"+(h>=12?"pm":"am")}
+var n=new Date(),p=new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",weekday:"long",hour:"numeric",hourCycle:"h23",minute:"numeric"}).formatToParts(n),g={};p.forEach(function(x){g[x.type]=x.value});
+var d=g.weekday,hr=+g.hour+ +g.minute/60,o=H[d]&&hr>=H[d][0]&&hr<H[d][1];
+$("dot").className="dot"+(o?" on":"");$("status").textContent=o?"Open now · until "+f(H[d][1])+" · Macquarie Street":"Closed now · Macquarie Street, Sydney";
+$("hrs").innerHTML=D.map(function(k){return '<div'+(k===d?' class="today"':'')+'><span>'+k+'</span><span>'+f(H[k][0])+' – '+f(H[k][1])+'</span></div>'}).join("");
+/* reveal + parallax */
+var io=new IntersectionObserver(function(a){a.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
+addEventListener("scroll",function(){var y=Math.min(scrollY,700);$("card").style.translate="0 "+y*-.06+"px"},{passive:true});
+</script>
+</body>
+</html>
